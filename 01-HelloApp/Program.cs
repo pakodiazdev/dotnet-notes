@@ -4,6 +4,6 @@
     {
         // Variables();
         // DataTypes();
-        ShowNumericTypes();
+        ShowStringType();
     }
 }

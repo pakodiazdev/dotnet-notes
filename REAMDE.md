@@ -23,7 +23,7 @@ Linea
 */
 ```
 
-### Tipos de datos
+### Tipos de datos
 
 #### Numericos
 
@@ -66,3 +66,62 @@ var floatingNumber = 274f;
 var LongNumber = 333_222_100L;
 var monetaryNumber = 99.99m;
 ```  
+
+#### Strings
+
+Tipo de dato para almacenar cadenas de caracteres
+
+Para definir un string es el texto entre comillas `" "`
+
+string name = "Francisco";
+
+Los string son objetos y tiene variedad de métodos y propiedades con cual trabajar:
+
+ej:
+```c#
+String name = "Francisco";
+
+// Retorna el numero de caracteres;
+int length = name.Length;
+
+//retorna el string en mayusculas
+int nameUpper = name.toUpper()         
+```
+
+##### Operacioenes
+Un string se puede unir mediante las operaciones de concatenacion e interpolación
+
+- **Concatenar** es unir string mediante el poerador `+`
+```c#
+string name = "Francisco";
+string cocatenatedString = "Hola" + name;
+```
+- **Interpolar** remplaza un fragmeto en el string mediante `{variable}`
+  
+```c#
+string name = "Francisco";
+string iterpolatedString = $"Hola {name}";
+
+// detro de la interpolacion puedes llamar métodos o propiedades y/o hacer operaciones
+iterpolatedString = $"Hola {name.toUpper()}, {10 + 5}, {name.Length + 2}";
+```
+
+- Casting, convertir un tipo de dato a String
+
+```c#
+int number = 13;
+// todos los objetos tienen un metodo toString()
+Console.WriteLine(number.toString());
+Console.WriteLine(isString.toString());
+
+// WriteLine transforma el tipo de dato a estring, por que puede quedar implicito
+Console.WriteLine(number);
+Console.WriteLine(isString);
+
+// C# infiere el tipo de dato en las operaciones y usa el toString de manerea implicita
+
+string number = "10" + 10;
+Console.log(number); // Salida 1010, no 20, el primer operando es un string, c# transforma el segundo en un string interpretando el operador + como una concatenación
+
+```
+

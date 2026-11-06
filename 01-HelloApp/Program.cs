@@ -6,6 +6,7 @@
         // DataTypes();
         // ShowStringType();
         // SaleReport();
-        SalaryCaculator();
+        // SalaryCaculator();
+        ShowTime();
     }
 }

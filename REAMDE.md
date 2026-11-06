@@ -137,4 +137,25 @@ Para leer input de la consola se usa el método `Console.ReadLine()`, este se de
 
 
 
- 
+ ### Fechas, DateTime
+
+ El manejo de fechas se puede realizar con el Objeto DateTime
+
+ ```c#
+
+DateTime now = DateTime.Now; // Retorna la fecha actual con hr
+DateTime today = DateTime.Today; // Retorna la fecha actual a las 00:00
+DateTime nowWeekAgo = now.AddDays(-7); // Agrega Dias, Si es negativo Resta.
+DateTime customDate = new DateTime(2025, 3, 2); // Crea un DateTime con una fecha especifica
+DayOfWeek weekDay =  now.DayOfWeek; //retorna el dia de la semana (objeto DayOfWeek)
+
+```
+
+#### DateTime.toString(Format)
+
+el método toString de DateTime acepta un formato para representar la fecha
+```c#
+day = new DateTime(2026, 8, 10);
+day.ToString("dd/MM//yyy"); // retorno ej: 10/08/2026
+```
+

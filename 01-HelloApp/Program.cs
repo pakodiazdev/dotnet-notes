@@ -4,6 +4,8 @@
     {
         // Variables();
         // DataTypes();
-        ShowStringType();
+        // ShowStringType();
+        // SaleReport();
+        SalaryCaculator();
     }
 }

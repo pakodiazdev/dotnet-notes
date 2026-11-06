@@ -125,3 +125,16 @@ Console.log(number); // Salida 1010, no 20, el primer operando es un string, c# 
 
 ```
 
+### Output/Input
+
+####  Output, Console.Write/Console.WriteLine
+
+Para imprimir en consola se pueden usar los métodos `Console.Write(string)` y `Console.WriteLine(string)`, el segundo a parte de scribir el string en consola agrega un retorno (enter) al final de la linea, el primero solo imprime el texto del string
+
+### Input, Console.ReadLine(): String|null
+
+Para leer input de la consola se usa el método `Console.ReadLine()`, este se debe de manejar con cuidad ya que el retorno puede ser un string o bine un null.
+
+
+
+ 

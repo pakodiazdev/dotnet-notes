@@ -2,18 +2,21 @@ partial class Program
 {
     static void SalaryCaculator()
     {
-        string name = "Teddy";
-        int workedHours = 12;
-        int salalryPerHour = 20;
-        int salary = workedHours * salalryPerHour;
         
-        Console.WriteLine("Calculadora de salario");
-        Console.WriteLine();
-        Console.WriteLine($"Ingrese su nombre: {name}");
-        Console.WriteLine($"Ingrese el número de horas trabajadas: {workedHours}");
-        Console.WriteLine($"Ingrese el salario por hora: {salalryPerHour}");
-        Console.WriteLine($"El salario para Teddy es de {salary}");
-        Console.WriteLine();
+        
+        Console.WriteLine("Calculadora de salario \n");
+   
+        Console.WriteLine($"Ingrese su nombre: ");
+        string? name = Console.ReadLine(); // ? indica que puede almacenar valores null
+   
+        Console.Write($"Ingrese el número de horas trabajadas: ");
+        double workedHours = double.Parse(Console.ReadLine()!); 
+
+        Console.Write($"Ingrese el salario por hora: ");
+        double rate = double.Parse(Console.ReadLine()!);
+        
+        double salary = workedHours * rate;
+        Console.WriteLine($"El salario para ${name} es de {salary:C} \n");
     }
 
     static void SaleReport()

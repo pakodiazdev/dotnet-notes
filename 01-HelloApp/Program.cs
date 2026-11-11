@@ -9,6 +9,7 @@
         // SalaryCaculator();
         // ShowTime();
         // DatesOfLife();
-        DaysUntilNextBirthday();
+        // DaysUntilNextBirthday();
+        TypeDifference();
     }
 }

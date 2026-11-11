@@ -146,6 +146,50 @@ Por ejemplo, `"0"` devuelve `true` y `"tres"` devuelve `false`, aunque en ambos 
 
 `"-2"` también se convierte correctamente. Si la cantidad de un pedido debe ser positiva, comprueba además que `inputInt > 0`.
 
+## Tipos de varlo y referencia 
+
+Las variables puede ser de tipo valor o referencia
+
+Tipos de valor:
+    - Se guardan en la pila de memoria(stack).
+    - Cada varaible tie su pripia copia de dato
+    - Son tipos primietovs cmo it, double, float, bool.
+    - Estrtucuras (strct) y enujeraciones (enum)
+  
+Tipo de refrencia
+    - Instancia de Clases, Cadenatas, Arreglos y objetos como listas List<T>
+
+```csharp
+partial class Program
+{
+    static void TypeDifference()
+    {
+        // Tipo de valor
+        // - se guarda en la pila de memrio (stack)
+        // - cada variable tiene su propia copia del dato
+        int x = 5;
+        int y = x; // se asigna como copia el valor de x
+        y = 15; // esto solo modifica el valor de y y no el de x
+        Console.WriteLine($"x:{x}, y:{y}"); // out: x: 5, y:15
+
+        // Tipo de referencia
+        // - se guarda en montón de memoria (heap)
+        // - Varias variable pueden apuntar al mismo objeto
+        //   si un se modfica el objeto, todas sus referecias son afectadas   
+        Person person1 = new Person { Name = "Francisco"}; // Se crea un objeto de tipo persona y se guarda su referencia a prerson1
+        Person person2 = person1; // Se asgina la referencia de person1 a person2
+        person2.Name = "Maribel"; // Se modifica person2.Name, al ser una referencia apuntan al mismo objeto, person1.Name tambien cambia su valor
+        Console.WriteLine($" persona1.Name {person1.Name}"); // out: Maribel
+    }
+}
+
+
+class Person
+{
+    public string? Name { get; set; }
+}
+```
+
 ## Condicionales `if`, `else if` y `else`
 
 - `if` ejecuta un bloque si su condición es `true`.

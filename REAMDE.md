@@ -1,161 +1,176 @@
-# NOTAS: C#
+# Notas de C#
 
-### Sintaxy Basica
+## Sintaxis básica
 
-`using` es par impotar biblioteca
+Una directiva `using` permite usar los tipos de un espacio de nombres sin escribir su nombre completo. Por ejemplo, puedes escribir `System.Console.WriteLine("Hola, mundo");` o usar `using System;` para abreviarlo:
 
-`ImplicitUsings`, importa automaticamente las librerias mas utilizadas del systema
+```csharp
+using System;
 
-> C# es case sesitive.
+Console.WriteLine("Hola, mundo");
+```
 
-Conveciónes 
- - nombres des propiedades, Metdodo y clases en pascal case
- - variables en camel case
+Con `ImplicitUsings` habilitado, el SDK agrega directivas `using` globales según el tipo de proyecto. En un proyecto de consola incluye `System`, así que puedes escribir directamente:
 
-Comentarios
- 
-```c#
-// Comentario 1 linea
+```csharp
+Console.WriteLine("Hola, mundo");
+```
+
+C# distingue mayúsculas y minúsculas. Por convención, las clases, los métodos y las propiedades usan `PascalCase`, y las variables locales y los parámetros usan `camelCase`.
+
+```csharp
+// Comentario de una línea.
+
 /*
 Comentario
-Multiple
-Linea 
+de varias líneas.
 */
 ```
 
-### Tipos de datos
+## Tipos de datos
 
-#### Numericos
+### Números
 
-```c# 
-// Números enteros
-int integerNumber = 0;
-
-// Numeros con mayor presicion, decimales
-// se usa el prefijo "d"
-double decimalNumber = 4.1416d;
-
-// Números con decimales
-// se usa el prefijo "f"
-float floatingNumber = 274f;
-
-// Números enteros grandes
-// - se puede usar un separador "_" para separar las sifras y mejorar la legibildad
-// se usa el prefijo "L"
-long LongNumber = 333_222_100L;
-
-// Mayor precisión, recomedado para operaciones monetarias
-// se usa el prefijo "m"
-decimal monetaryNumber = 99.99m;
-```  
-
-> - `int.MaxValue`
-> - `double.MaxValue`
-> - `float.MaxValue`
-> - `long.MaxValue`
-> - `decimal.MaxValue`  
-> 
-> Retornam el número maximos soportado.
-
-`var` juntos con los prefijos se puede unsar para infer los tipos de datos:
-
-```c# 
-var integerNumber = 0;
-var decimalNumber = 4.1416d;
-var floatingNumber = 274f;
-var LongNumber = 333_222_100L;
-var monetaryNumber = 99.99m;
-```  
-
-#### Strings
-
-Tipo de dato para almacenar cadenas de caracteres
-
-Para definir un string es el texto entre comillas `" "`
-
-string name = "Francisco";
-
-Los string son objetos y tiene variedad de métodos y propiedades con cual trabajar:
-
-ej:
-```c#
-String name = "Francisco";
-
-// Retorna el numero de caracteres;
-int length = name.Length;
-
-//retorna el string en mayusculas
-int nameUpper = name.toUpper()         
+```csharp
+int integerNumber = 0;             // Entero de 32 bits.
+double doubleNumber = 4.1416d;     // Punto flotante con más precisión que float.
+float floatingNumber = 274f;       // Punto flotante de precisión simple.
+long longNumber = 333_222_100L;    // Entero de 64 bits.
+decimal monetaryNumber = 99.99m;   // Adecuado para importes monetarios.
 ```
 
-##### Operacioenes
-Un string se puede unir mediante las operaciones de concatenacion e interpolación
+Los sufijos `d`, `f`, `L` y `m` indican el tipo del literal. El guion bajo `_` agrupa dígitos para facilitar la lectura. `decimal` puede representar exactamente valores como `0.1m`.
 
-- **Concatenar** es unir string mediante el poerador `+`
-```c#
-string name = "Francisco";
-string cocatenatedString = "Hola" + name;
+`int.MaxValue`, `double.MaxValue`, `float.MaxValue`, `long.MaxValue` y `decimal.MaxValue` contienen el valor máximo finito de cada tipo.
+
+Con `var`, el compilador infiere el tipo a partir del valor inicial. El tipo queda fijo y también acepta valores que puedan convertirse implícitamente a él.
+
+```csharp
+var integerNumber = 10;            // int
+var doubleNumber = 4.1416d;        // double
+var floatingNumber = 274f;         // float
+var longNumber = 333_222_100L;     // long
+var monetaryNumber = 99.99m;       // decimal
+
+integerNumber = 50;
+// integerNumber = "diez";         // Error de compilación.
+longNumber = integerNumber;        // Conversión implícita de int a long.
 ```
-- **Interpolar** remplaza un fragmeto en el string mediante `{variable}`
-  
-```c#
-string name = "Francisco";
-string iterpolatedString = $"Hola {name}";
 
-// detro de la interpolacion puedes llamar métodos o propiedades y/o hacer operaciones
-iterpolatedString = $"Hola {name.toUpper()}, {10 + 5}, {name.Length + 2}";
+### Cadenas de texto
+
+`string` es un alias de `System.String`. Los literales de texto se escriben entre comillas dobles. Las cadenas son inmutables. Por ejemplo, `ToUpper()` devuelve el texto en mayúsculas y conserva el contenido de la cadena original.
+
+```csharp
+string name = "Francisco";
+int length = name.Length;          // 9
+string nameUpper = name.ToUpper(); // "FRANCISCO"
 ```
 
-- Casting, convertir un tipo de dato a String
+`Length` cuenta unidades UTF-16. En texto como `"Francisco"`, ese número coincide con la cantidad de caracteres visibles.
 
-```c#
+**Concatenar** une valores con el operador `+`. **Interpolar** inserta el resultado de expresiones entre llaves en una cadena que empieza con `$`.
+
+```csharp
+string name = "Francisco";
+string concatenatedString = "Hola " + name;
+string interpolatedString = $"Hola {name}";
+string message = $"Hola {name.ToUpper()}, {10 + 5}, {name.Length + 2}";
+```
+
+`ToString()` devuelve una representación textual del valor. `Console.WriteLine()` tiene sobrecargas que permiten imprimir directamente tipos como `int`.
+
+```csharp
 int number = 13;
-// todos los objetos tienen un metodo toString()
-Console.WriteLine(number.toString());
-Console.WriteLine(isString.toString());
+string numberText = number.ToString();
 
-// WriteLine transforma el tipo de dato a estring, por que puede quedar implicito
-Console.WriteLine(number);
-Console.WriteLine(isString);
+Console.WriteLine(numberText); // 13
+Console.WriteLine(number);     // 13
 
-// C# infiere el tipo de dato en las operaciones y usa el toString de manerea implicita
-
-string number = "10" + 10;
-Console.log(number); // Salida 1010, no 20, el primer operando es un string, c# transforma el segundo en un string interpretando el operador + como una concatenación
-
+string concatenatedNumber = "10" + 10;
+Console.WriteLine(concatenatedNumber); // 1010, porque + concatena.
 ```
 
-### Output/Input
+## Entrada y salida de consola
 
-####  Output, Console.Write/Console.WriteLine
+`Console.Write()` escribe en la línea actual. `Console.WriteLine()` agrega un salto de línea al final.
 
-Para imprimir en consola se pueden usar los métodos `Console.Write(string)` y `Console.WriteLine(string)`, el segundo a parte de scribir el string en consola agrega un retorno (enter) al final de la linea, el primero solo imprime el texto del string
+`Console.ReadLine()` devuelve un `string?`. Si presionas Enter sin escribir, devuelve una cadena vacía (`""`). Al llegar al final de la entrada, devuelve `null`.
 
-### Input, Console.ReadLine(): String|null
-
-Para leer input de la consola se usa el método `Console.ReadLine()`, este se debe de manejar con cuidad ya que el retorno puede ser un string o bine un null.
-
-
-
- ### Fechas, DateTime
-
- El manejo de fechas se puede realizar con el Objeto DateTime
-
- ```c#
-
-DateTime now = DateTime.Now; // Retorna la fecha actual con hr
-DateTime today = DateTime.Today; // Retorna la fecha actual a las 00:00
-DateTime nowWeekAgo = now.AddDays(-7); // Agrega Dias, Si es negativo Resta.
-DateTime customDate = new DateTime(2025, 3, 2); // Crea un DateTime con una fecha especifica
-DayOfWeek weekDay =  now.DayOfWeek; //retorna el dia de la semana (objeto DayOfWeek)
-
+```csharp
+Console.Write("Escribe tu nombre: ");
+string? input = Console.ReadLine();
+string customerName = input ?? "Cliente"; // Valor alternativo si input es null.
+Console.WriteLine($"Hola {customerName}");
 ```
 
-#### DateTime.toString(Format)
 
-el método toString de DateTime acepta un formato para representar la fecha
-```c#
-day = new DateTime(2026, 8, 10);
-day.ToString("dd/MM//yyy"); // retorno ej: 10/08/2026
+## Fechas con DateTime
+
+`DateTime` representa una fecha y hora. `DateTime.Now` y `DateTime.Today` usan la hora local del equipo.
+
+```csharp
+DateTime now = DateTime.Now;                   // Fecha y hora actuales.
+DateTime today = DateTime.Today;               // Fecha actual a las 00:00.
+DateTime weekAgo = now.AddDays(-7);             // Fecha y hora de hace siete días.
+DateTime customDate = new DateTime(2025, 3, 2); // 2 de marzo de 2025 a las 00:00.
+DayOfWeek weekDay = now.DayOfWeek;              // Día de la semana.
 ```
 
+`ToString(formato)` permite elegir cómo mostrar una fecha. `dd` es el día, `MM` el mes y `yyyy` el año con un mínimo de cuatro dígitos. En `"dd/MM/yyyy"`, el separador depende de la configuración cultural. Para fijar las diagonales, escríbelas entre comillas simples dentro del formato.
+
+```csharp
+DateTime day = new DateTime(2026, 8, 10);
+string formattedDay = day.ToString("dd'/'MM'/'yyyy");
+Console.WriteLine(formattedDay); // 10/08/2026 con el calendario gregoriano.
+```
+
+## Método `int.TryParse()`
+
+`int.TryParse()` intenta convertir un texto a un `int`. Devuelve `true` si la conversión tiene éxito y escribe el número en la variable que se pasa con `out`. Si la conversión falla, devuelve `false` y deja esa variable en `0`.
+
+```csharp
+string? input = Console.ReadLine();
+
+if (int.TryParse(input, out int inputInt))
+{
+    Console.WriteLine(inputInt);
+}
+else
+{
+    Console.WriteLine("Escribe un número entero válido.");
+}
+```
+
+Por ejemplo, `"0"` devuelve `true` y `"tres"` devuelve `false`, aunque en ambos casos `inputInt` queda en `0`. Para saber si la conversión tuvo éxito, revisa el valor booleano que devuelve el método.
+
+`"-2"` también se convierte correctamente. Si la cantidad de un pedido debe ser positiva, comprueba además que `inputInt > 0`.
+
+## Condicionales `if`, `else if` y `else`
+
+- `if` ejecuta un bloque si su condición es `true`.
+- `else if` evalúa otra condición si las anteriores fueron `false`. Puedes agregar varios.
+- `else` es opcional y se ejecuta si todas las condiciones anteriores fueron `false`.
+
+Las condiciones se evalúan de arriba hacia abajo. Cuando una se cumple, se ejecuta su bloque y se omiten los demás.
+
+```csharp
+int number = -5;
+
+if (number > 0)
+{
+    Console.WriteLine("El número es positivo.");
+}
+else if (number < 0)
+{
+    Console.WriteLine("El número es negativo.");
+}
+else
+{
+    Console.WriteLine("El número es cero.");
+}
+```
+
+Prueba con `5`, `-5` y `0` para recorrer las tres ramas.
+
+[Condicionales en C# · Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/csharp/language-reference/statements/selection-statements)

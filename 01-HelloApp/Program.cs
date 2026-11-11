@@ -7,6 +7,8 @@
         // ShowStringType();
         // SaleReport();
         // SalaryCaculator();
-        ShowTime();
+        // ShowTime();
+        // DatesOfLife();
+        DaysUntilNextBirthday();
     }
 }

@@ -174,3 +174,94 @@ else
 Prueba con `5`, `-5` y `0` para recorrer las tres ramas.
 
 [Condicionales en C# · Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/csharp/language-reference/statements/selection-statements)
+
+
+## Instrucción `switch` y expresión `switch`
+
+La **instrucción `switch`** ejecuta un bloque de código según el caso que coincida. La **expresión `switch`** produce un valor que puedes asignar a una variable o devolver desde un método.
+
+### Instrucción `switch`
+
+Cada `case` define un caso. El bloque `default` es opcional y se ejecuta si ningún caso coincide. En este ejemplo, `break` termina la ejecución del `switch`.
+
+```csharp
+int option = 2;
+
+switch (option)
+{
+    case 1:
+        Console.WriteLine("Crear archivo.");
+        break;
+
+    case 2:
+        Console.WriteLine("Abrir archivo.");
+        break;
+
+    case 3:
+        Console.WriteLine("Cerrar archivo.");
+        break;
+
+    default:
+        Console.WriteLine("Opción inválida.");
+        break;
+}
+```
+
+Puedes agrupar varios `case` para que compartan el mismo bloque.
+
+```csharp
+int option = 2;
+
+switch (option)
+{
+    case 1:
+    case 2:
+        Console.WriteLine("La opción requiere un nombre de archivo.");
+        break;
+
+    case 3:
+        Console.WriteLine("La opción no requiere un nombre de archivo.");
+        break;
+
+    default:
+        Console.WriteLine("Opción inválida.");
+        break;
+}
+```
+
+### Expresión `switch`
+
+Cada rama tiene la forma `patrón => resultado`. Las ramas se evalúan de arriba hacia abajo y la expresión devuelve el resultado de la primera que coincide. El patrón `_` coincide con cualquier valor y se coloca al final para cubrir los casos restantes.
+
+```csharp
+int option = 2;
+
+string action = option switch
+{
+    1 => "Crear archivo",
+    2 => "Abrir archivo",
+    3 => "Cerrar archivo",
+    _ => "Opción inválida"
+};
+
+Console.WriteLine(action); // Abrir archivo
+```
+
+### Patrones con comparaciones
+
+Puedes usar patrones como `< 0` o `>= 10` y combinar condiciones con `and`, como en `>= 5 and <= 9`. Si dos patrones pueden coincidir con el mismo valor, coloca primero el más específico.
+
+```csharp
+int number = -5;
+
+string description = number switch
+{
+    < 0 => "Negativo",
+    0 => "Cero",
+    _ => "Positivo"
+};
+
+Console.WriteLine(description); // Negativo
+```
+
+[Instrucción `switch` · Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/csharp/language-reference/statements/selection-statements) · [Expresión `switch` · Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/csharp/language-reference/operators/switch-expression)

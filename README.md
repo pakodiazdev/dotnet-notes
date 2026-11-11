@@ -265,3 +265,114 @@ Console.WriteLine(description); // Negativo
 ```
 
 [Instrucción `switch` · Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/csharp/language-reference/statements/selection-statements) · [Expresión `switch` · Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/csharp/language-reference/operators/switch-expression)
+
+## Pruebas unitarias con xUnit
+
+[xUnit](https://xunit.net/) es un framework para escribir pruebas unitarias. Un proyecto de pruebas es un proyecto aparte que referencia al proyecto que se quiere probar.
+
+### Crear los proyectos y ligarlos
+
+```bash
+mkdir 02-HolaMundoXunit
+cd 02-HolaMundoXunit
+
+dotnet new console -n HolaMundo        # Proyecto con el código a probar.
+dotnet new xunit -n HolaMundo.Tests    # Proyecto de pruebas con xUnit.
+
+# Agrega al proyecto de pruebas una referencia al proyecto principal.
+dotnet add HolaMundo.Tests/HolaMundo.Tests.csproj reference HolaMundo/HolaMundo.csproj
+```
+
+`dotnet add reference` agrega este elemento a `HolaMundo.Tests.csproj`:
+
+```xml
+<ItemGroup>
+  <ProjectReference Include="../HolaMundo/HolaMundo.csproj" />
+</ItemGroup>
+```
+
+Opcionalmente, crea una solución para agrupar los dos proyectos. Así puedes compilarlos y probarlos juntos desde la carpeta raíz, y la extensión C# Dev Kit de VS Code los muestra en el explorador de pruebas.
+
+```bash
+dotnet new sln -n HolaMundo
+dotnet sln add HolaMundo/HolaMundo.csproj HolaMundo.Tests/HolaMundo.Tests.csproj
+```
+
+### Escribir una prueba
+
+Para usar una clase desde el proyecto de pruebas, declárala `public`.
+
+```csharp
+// HolaMundo/Greeter.cs
+namespace HolaMundo;
+
+public static class Greeter
+{
+    public static string GetMessage()
+    {
+        return "Hola, mundo";
+    }
+}
+```
+
+El atributo `[Fact]` marca un método como prueba. `Assert.Equal(esperado, actual)` falla si los valores no son iguales.
+
+```csharp
+// HolaMundo.Tests/GreeterTests.cs
+using HolaMundo;
+
+namespace HolaMundo.Tests;
+
+public class GreeterTests
+{
+    [Fact]
+    public void GetMessage_ReturnsHelloWorld()
+    {
+        string actual = Greeter.GetMessage();
+
+        Assert.Equal("Hola, mundo", actual);
+    }
+}
+```
+
+### Ejecutar las pruebas
+
+```bash
+dotnet test HolaMundo.Tests
+```
+
+```
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1
+```
+
+Para ver más detalle de lo que hace el comando:
+
+```bash
+dotnet test -v detailed                            # Detalle de MSBuild y NuGet. -v diag da todavía más.
+dotnet test --logger "console;verbosity=detailed"  # Detalle de cada prueba.
+```
+
+### Problema: `dotnet test` se queda colgado en el restore
+
+**Síntoma:** `dotnet test` o `dotnet restore` se quedan detenidos en `Determining projects to restore...` y no muestran ningún error. Con `-v detailed` se ve que el último paso es `Restoring packages for ...HolaMundo.Tests.csproj...`.
+
+**Causa:** NuGet necesita descargar los paquetes de xUnit desde `api.nuget.org`. Si la red anuncia IPv6 pero no lo enruta, el cliente HTTP de .NET espera la conexión IPv6 indefinidamente. Puedes confirmarlo con `curl`:
+
+```bash
+curl -4 -I https://api.nuget.org/v3/index.json   # IPv4: responde.
+curl -6 -I https://api.nuget.org/v3/index.json   # IPv6: timeout.
+```
+
+**Solución:** desactiva IPv6 para .NET con la variable de entorno `DOTNET_SYSTEM_NET_DISABLEIPV6`.
+
+```bash
+DOTNET_SYSTEM_NET_DISABLEIPV6=1 dotnet restore
+```
+
+Cuando los paquetes ya están en la caché (`~/.nuget/packages`), `dotnet test` funciona sin la variable. Para que el problema no vuelva a aparecer al instalar paquetes nuevos, agrega la variable a `~/.zshrc`:
+
+```bash
+export DOTNET_SYSTEM_NET_DISABLEIPV6=1
+```
+
+También puedes corregirlo en la red. En macOS, abre Ajustes del Sistema → Red → tu conexión → Detalles → TCP/IP y cambia "Configurar IPv6" a "Solo enlace local".

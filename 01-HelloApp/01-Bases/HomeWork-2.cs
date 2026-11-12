@@ -4,26 +4,34 @@ partial class Program
 {
     static void DatesOfLife()
     {
-        DateTime brithDate = new DateTime(1987, 6, 6);
-        TimeSpan difference = DateTime.Now - brithDate;
+        DateTime birthDate = new DateTime(1987, 6, 6);
+        TimeSpan difference = DateTime.Now - birthDate;
 
-        Console.WriteLine($"Haz vivido {difference.Days}");
+        Console.WriteLine($"Has vivido {difference.Days} días");
     }
 
     static void DaysUntilNextBirthday()
     {
-        Console.WriteLine("Introduce tu fecha de nacimiento (dd//mm/aaaa):");
-        string strBriDate = Console.ReadLine()!;
-        DateTime bridate = DateTime.ParseExact(strBriDate, "dd/MM/yyyy", CultureInfo.InvariantCulture);
-        int month = bridate.Month;
-        int day = bridate.Day;
-        DateTime today = DateTime.Today;       
-        DateTime newxtBrithDate = new DateTime(today.Year, month, day);
-        if(newxtBrithDate < today)
+        Console.WriteLine("Introduce tu fecha de nacimiento (dd/mm/aaaa):");
+        string? input = Console.ReadLine();
+
+        if (!DateTime.TryParseExact(input, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime birthDate))
         {
-             newxtBrithDate.AddYears(1); 
+            Console.WriteLine("Fecha inválida. Usa el formato dd/mm/aaaa.");
+            return;
         }
-        TimeSpan current = newxtBrithDate - today;
-        Console.WriteLine($"Faltan {current.Days} dias para tu próximo cumpleaños.");
+
+        DateTime today = DateTime.Today;
+
+        // AddYears ajusta el 29 de febrero al 28 en años no bisiestos.
+        DateTime nextBirthday = birthDate.AddYears(today.Year - birthDate.Year);
+        if (nextBirthday < today)
+        {
+            // DateTime es inmutable: AddYears devuelve una fecha nueva que hay que asignar.
+            nextBirthday = birthDate.AddYears(today.Year - birthDate.Year + 1);
+        }
+
+        TimeSpan remaining = nextBirthday - today;
+        Console.WriteLine($"Faltan {remaining.Days} días para tu próximo cumpleaños.");
     }
 }

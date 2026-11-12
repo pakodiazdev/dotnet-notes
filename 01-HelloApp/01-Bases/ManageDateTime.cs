@@ -11,7 +11,7 @@ partial class Program
         Console.WriteLine();
         Console.WriteLine($"Fecha y hora actual: {now}");
         Console.WriteLine($"Fecha actual: {today}");
-        Console.WriteLine($"Hace una semana la sema {now} era {nowWeekAgo.ToString("dd/MM//yyy")}");
+        Console.WriteLine($"Hace una semana, la fecha era {nowWeekAgo.ToString("dd/MM/yyyy")}");
         Console.WriteLine($"Fecha personalizada_ {customDate}");
         Console.WriteLine($"Día de la semana: {weekDay}");
         Console.WriteLine();

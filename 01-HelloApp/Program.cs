@@ -6,7 +6,7 @@
         // DataTypes();
         // ShowStringType();
         // SaleReport();
-        // SalaryCaculator();
+        // SalaryCalculator();
         // ShowTime();
         // DatesOfLife();
         // DaysUntilNextBirthday();

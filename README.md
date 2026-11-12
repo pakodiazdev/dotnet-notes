@@ -269,22 +269,60 @@ Un operador es un caracter o conjuto que indica al sistema hacer una operación 
 
 ### Asignación
 
-  - Igual: =
-  - Incremento: +=
-  - Decremento -=
+  - Asignación: =
+  - Suma y asigna: += (`x += 2` equivale a `x = x + 2`)
+  - Resta y asigna: -=
+  - Multiplica y asigna: *=
+  - Divide y asigna: /=
+  - Módulo y asigna: %=
+
+### Incremento y decremento
+
+  - Incremento: ++ (`x++` suma 1 a `x`)
+  - Decremento: -- (`x--` resta 1 a `x`)
 
 ### Relacionales
 
-  - Igual a: ===
+  - Igual a: ==
   - No igual a: !=
   - Mayor que: >
   - Menor que: <
+  - Mayor o igual que: >=
+  - Menor o igual que: <=
 
 ### Lógicos
 
   - Y lógico: &&
   - O lógico: ||
   - Negacion !
+
+
+## Array
+
+Son colecciones de elementos del mismo tipo de datos, estos tienen multiples "casillas" enumeradas mediante un indice a partir de 0 a n-1 de elementos que conformen la coleccion
+
+Inicialiaziación (creacion) de array
+`tipo[] indetificador = new tipo[numeroElementos];`
+`tipo[] identificador = {elemento1, elemento2.., elementoN};`
+Forma simplificada
+`tipo[] identificador = [elemento1, elemento2.., elementoN]`
+
+```csharp
+// Crea un array de 5 elementos, pero no inicializa los elementos
+int [] numbers = new int[5];
+// para ello tenemos que asignar sus valores mediante sus indices
+numbers[0] = 10; //el 0 es el indice
+numbers[1] = 11;
+
+// Asignacion directa
+int [] numbersArrayDirecta = {1,10, 15, 17, 20, 25, 30};
+// ó forma simplificada
+int [] numbersArray = [1,10, 15, 17, 20, 25, 30];
+//el primer elmento tiene el indice 0
+Console.WriteLine($"Primer elemento {numbersArray[0]}");
+Console.WriteLine($"Tercer elmento {numbersArray[2]}");
+Console.WriteLine($"El número de elmentos es: {numbersArray.Length}");
+```
 
 
 ## Instrucción `switch` y expresión `switch`

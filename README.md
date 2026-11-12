@@ -256,6 +256,37 @@ Console.WriteLine($"Apellido: {lastName ?? "(no especificado)"}");
 si lastName es null se retorna el valor de la derecha de lo contrario el valor que contenga la variable
 
 
+## Operadores
+
+Un operador es un caracter o conjuto que indica al sistema hacer una operación dado (retornar) un restulado
+### Aritméticos
+  - Suma: +
+  - Resta: -
+  - Multiplicación: *
+  - División: /
+  - Módulo (resto): %
+
+
+### Asignación
+
+  - Igual: =
+  - Incremento: +=
+  - Decremento -=
+
+### Relacionales
+
+  - Igual a: ===
+  - No igual a: !=
+  - Mayor que: >
+  - Menor que: <
+
+### Lógicos
+
+  - Y lógico: &&
+  - O lógico: ||
+  - Negacion !
+
+
 ## Instrucción `switch` y expresión `switch`
 
 La **instrucción `switch`** ejecuta un bloque de código según el caso que coincida. La **expresión `switch`** produce un valor que puedes asignar a una variable o devolver desde un método.

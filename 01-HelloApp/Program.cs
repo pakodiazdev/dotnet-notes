@@ -10,6 +10,7 @@
         // ShowTime();
         // DatesOfLife();
         // DaysUntilNextBirthday();
-        TypeDifference();
+        // TypeDifference();
+        HandleNullable();
     }
 }

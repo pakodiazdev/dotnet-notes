@@ -219,6 +219,42 @@ Prueba con `5`, `-5` y `0` para recorrer las tres ramas.
 
 [Condicionales en C# · Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/csharp/language-reference/statements/selection-statements)
 
+## Operador de coalecencia nulla ??
+
+Podemos permitir que propiedades de una clase contenga un valor nullo o del tipo especifico sufijando su tipo mediante el operador "?"
+
+```csharp
+// No nulificable, no pueden contener un null
+string firstName = "carlos";
+
+// Nulificable, se permite la asignación null
+string? lastName = null;
+
+```
+
+Al momento de utilizar un valor nulifiable se debe de validar su información para evitar una excepcion y que se rompa el program
+
+
+```csharp
+if(lastName != null)
+{
+    Console.WriteLine($"Apellido: {lastName}");
+}
+else
+{
+    Console.WriteLine("Apellido: (no especificado)");
+}
+```
+
+Para simplificar esta validación podemos hacer uso del operador de coalencia nulla `??`
+
+
+
+```csharp
+Console.WriteLine($"Apellido: {lastName ?? "(no especificado)"}");
+```
+si lastName es null se retorna el valor de la derecha de lo contrario el valor que contenga la variable
+
 
 ## Instrucción `switch` y expresión `switch`
 

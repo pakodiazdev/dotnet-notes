@@ -146,18 +146,21 @@ Por ejemplo, `"0"` devuelve `true` y `"tres"` devuelve `false`, aunque en ambos 
 
 `"-2"` también se convierte correctamente. Si la cantidad de un pedido debe ser positiva, comprueba además que `inputInt > 0`.
 
-## Tipos de varlo y referencia 
+## Tipos de valor y referencia
 
-Las variables puede ser de tipo valor o referencia
+Las variables pueden ser de tipo valor o tipo referencia.
 
 Tipos de valor:
-    - Se guardan en la pila de memoria(stack).
-    - Cada varaible tie su pripia copia de dato
-    - Son tipos primietovs cmo it, double, float, bool.
-    - Estrtucuras (strct) y enujeraciones (enum)
-  
-Tipo de refrencia
-    - Instancia de Clases, Cadenatas, Arreglos y objetos como listas List<T>
+- Se almacenan generalmente en la pila de memoria (`stack`).
+- Cada variable tiene su propia copia del dato.
+- Son tipos como `int`, `double`, `float`, `bool`, `char`.
+- También incluyen estructuras (`struct`) y enumeraciones (`enum`).
+
+Tipo de referencia:
+- Son instancias de clases, cadenas, arreglos y objetos como `List<T>`.
+- Se almacenan en el montón de memoria (`heap`).
+- Varias variables pueden apuntar al mismo objeto.
+- Si una variable modifica ese objeto, las demás referencias también lo verán afectado.
 
 ```csharp
 partial class Program
@@ -165,24 +168,23 @@ partial class Program
     static void TypeDifference()
     {
         // Tipo de valor
-        // - se guarda en la pila de memrio (stack)
+        // - se guarda generalmente en la pila
         // - cada variable tiene su propia copia del dato
         int x = 5;
-        int y = x; // se asigna como copia el valor de x
-        y = 15; // esto solo modifica el valor de y y no el de x
-        Console.WriteLine($"x:{x}, y:{y}"); // out: x: 5, y:15
+        int y = x; // se asigna una copia del valor de x
+        y = 15; // esto solo modifica y, no x
+        Console.WriteLine($"x: {x}, y: {y}"); // salida: x: 5, y: 15
 
         // Tipo de referencia
-        // - se guarda en montón de memoria (heap)
-        // - Varias variable pueden apuntar al mismo objeto
-        //   si un se modfica el objeto, todas sus referecias son afectadas   
-        Person person1 = new Person { Name = "Francisco"}; // Se crea un objeto de tipo persona y se guarda su referencia a prerson1
-        Person person2 = person1; // Se asgina la referencia de person1 a person2
-        person2.Name = "Maribel"; // Se modifica person2.Name, al ser una referencia apuntan al mismo objeto, person1.Name tambien cambia su valor
-        Console.WriteLine($" persona1.Name {person1.Name}"); // out: Maribel
+        // - se guarda en el heap
+        // - varias variables pueden apuntar al mismo objeto
+        // - si se modifica el objeto, todas las referencias lo verán actualizado
+        Person person1 = new Person { Name = "Francisco" };
+        Person person2 = person1; // person2 apunta al mismo objeto que person1
+        person2.Name = "Maribel";
+        Console.WriteLine($"person1.Name: {person1.Name}"); // salida: Maribel
     }
 }
-
 
 class Person
 {
@@ -324,6 +326,25 @@ Console.WriteLine($"Tercer elmento {numbersArray[2]}");
 Console.WriteLine($"El número de elmentos es: {numbersArray.Length}");
 ```
 
+## Constantes
+
+Una costante es un dato que su valor no se puede cambiar una vez inicializado se usa la palabra `const` seguido de una tipica declaracion ` tipo identificador = valor `, la nomeclatura sigue la nomeclatura de nombramiento de propiedades o variables local segun la ubicacion de su declaración.
+
+```csharp
+partial class Program
+{
+    const string Mundo = "Hola";
+    static void Main(string[] args)
+    {
+        const string mundo = "Mundo";
+        Console.WriteLine(Mundo + " " + mundo + "!");
+    }
+}
+```
+
+Si se intenta modificar un valor de una constante se provocara un error en la compilación.
+
+> En algunos código se podran ver cosntantes en UPERA_CASE en alguans ocaciones o codigo viejo pero esta nomeclatura viene de otros lenguajes, en C# la convencion es PascalCase.
 
 ## Instrucción `switch` y expresión `switch`
 
@@ -377,6 +398,8 @@ switch (option)
         break;
 }
 ```
+
+siempre debe de existir un break para cada case de lo contrario el compilador fallará (incluso para el default), si requieres duplicar funcionalidad en diferentes casos es recomentable mover el codigo  a otro método o funcion 
 
 ### Expresión `switch`
 

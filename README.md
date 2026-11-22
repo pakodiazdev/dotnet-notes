@@ -317,7 +317,7 @@ numbers[0] = 10; //el 0 es el indice
 numbers[1] = 11;
 
 // Asignacion directa
-int [] numbersArrayDirecta = {1,10, 15, 17, 20, 25, 30};
+int [] numbersArrayDirecta = new int[] {1,10, 15, 17, 20, 25, 30};
 // ó forma simplificada
 int [] numbersArray = [1,10, 15, 17, 20, 25, 30];
 //el primer elmento tiene el indice 0

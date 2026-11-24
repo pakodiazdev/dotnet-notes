@@ -12,6 +12,7 @@
         // DaysUntilNextBirthday();
         // TypeDifference();
         // HandleNullable();
-        Array();
+        // Array();
+        InventoryManager();
     }
 }

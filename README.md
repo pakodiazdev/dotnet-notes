@@ -146,6 +146,27 @@ Por ejemplo, `"0"` devuelve `true` y `"tres"` devuelve `false`, aunque en ambos 
 
 `"-2"` también se convierte correctamente. Si la cantidad de un pedido debe ser positiva, comprueba además que `inputInt > 0`.
 
+## Métodos
+
+Un método agrupa instrucciones que realizan una tarea. Puede recibir datos mediante parámetros y devolver un resultado indicando el tipo antes del nombre. `void` significa que no devuelve ningún valor.
+
+```csharp
+static void ShowProduct(string productName)
+{
+    Console.WriteLine($"Product: {productName}");
+}
+
+static int FindProductIndex(string[] products, string productName)
+{
+    return System.Array.IndexOf(products, productName);
+}
+
+ShowProduct("Monitor");
+int index = FindProductIndex(["Monitor", "Mouse"], "Mouse"); // 1
+```
+
+Separar tareas en métodos, por ejemplo mostrar el inventario y pedir el nombre del producto, ayuda a reutilizar el código y evita que una llamada muestre preguntas que no corresponden a esa operación.
+
 ## Tipos de valor y referencia
 
 Las variables pueden ser de tipo valor o tipo referencia.
@@ -220,6 +241,42 @@ else
 Prueba con `5`, `-5` y `0` para recorrer las tres ramas.
 
 [Condicionales en C# · Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/csharp/language-reference/statements/selection-statements)
+
+## Bucles
+
+Los bucles repiten instrucciones. Usa `for` cuando necesites recorrer un arreglo por índice, `foreach` cuando solo necesites leer sus elementos y `while` o `do-while` para repetir una acción mientras se cumpla una condición.
+
+```csharp
+string[] products = ["Monitor", "Mouse", "Keyboard"];
+
+// for permite usar el índice para consultar arreglos relacionados.
+for (int i = 0; i < products.Length; i++)
+{
+    Console.WriteLine(products[i]);
+}
+
+// foreach recorre directamente cada elemento.
+foreach (string product in products)
+{
+    Console.WriteLine(product);
+}
+```
+
+`do-while` ejecuta el bloque al menos una vez y luego comprueba la condición. Es útil para mostrar un menú y repetirlo hasta que el usuario elija salir. `break` termina el bucle actual.
+
+```csharp
+bool exit = false;
+
+do
+{
+    Console.WriteLine("1. Buy product");
+    Console.WriteLine("2. Exit");
+    if (int.TryParse(Console.ReadLine(), out int option) && option == 2)
+    {
+        exit = true;
+    }
+} while (!exit);
+```
 
 ## Operador de coalecencia nulla ??
 
@@ -353,6 +410,26 @@ int[] allExceptLast = numbersArray[..^1]; // Desde el principio hasta antes del 
 ```
 
 En estos ejemplos, cada rango crea un nuevo arreglo con los elementos seleccionados.
+
+### Buscar un elemento y obtener su índice
+
+`System.Array.IndexOf(arreglo, valor)` devuelve el índice de la primera coincidencia. Si no encuentra el valor, devuelve `-1`; valida ese resultado antes de usarlo para acceder al arreglo. La búsqueda de cadenas distingue entre mayúsculas y minúsculas.
+
+```csharp
+string[] products = ["Monitor", "Mouse", "Keyboard"];
+int productIndex = System.Array.IndexOf(products, "Mouse"); // 1
+
+if (productIndex >= 0)
+{
+    Console.WriteLine($"Producto encontrado: {products[productIndex]}");
+}
+else
+{
+    Console.WriteLine("Producto no encontrado.");
+}
+```
+
+En un inventario con arreglos paralelos, el mismo índice identifica los datos relacionados: `products[productIndex]`, `stock[productIndex]` y `prices[productIndex]` corresponden al mismo producto. Por eso es importante comprobar que el índice sea válido antes de acceder a cualquiera de ellos.
 
 ## Constantes
 

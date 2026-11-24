@@ -326,6 +326,34 @@ Console.WriteLine($"Tercer elmento {numbersArray[2]}");
 Console.WriteLine($"El número de elmentos es: {numbersArray.Length}");
 ```
 
+### Índices desde el final `^`
+
+Los índices normales de un arreglo van de `0` a `Length - 1`. El operador `^` permite contar desde el final: `^1` representa el último elemento y `^2`, el penúltimo.
+
+```csharp
+int[] numbersArray = [1, 10, 15, 17, 20, 25, 30];
+
+// Último elemento
+Console.WriteLine(numbersArray[^1]);
+// Penúltimo elemento
+Console.WriteLine(numbersArray[^2]);
+```
+
+### Rangos `..`
+
+El operador `..` selecciona un rango de índices. El índice inicial se incluye y el índice final se excluye. Si se omite uno de los extremos, el rango comienza al principio o termina al final del arreglo.
+
+```csharp
+int[] numbersArray = [1, 10, 15, 17, 20, 25, 30];
+
+int[] firstThree = numbersArray[0..3]; // Índices 0, 1 y 2.
+int[] secondToFourth = numbersArray[1..4]; // Índices 1, 2 y 3.
+int[] lastTwo = numbersArray[^2..]; // Desde el penúltimo hasta el final.
+int[] allExceptLast = numbersArray[..^1]; // Desde el principio hasta antes del último.
+```
+
+En estos ejemplos, cada rango crea un nuevo arreglo con los elementos seleccionados.
+
 ## Constantes
 
 Una costante es un dato que su valor no se puede cambiar una vez inicializado se usa la palabra `const` seguido de una tipica declaracion ` tipo identificador = valor `, la nomeclatura sigue la nomeclatura de nombramiento de propiedades o variables local segun la ubicacion de su declaración.

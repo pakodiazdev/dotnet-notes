@@ -218,6 +218,101 @@ public class Product
 
 Por convención, las propiedades públicas usan `PascalCase`. `decimal` suele ser adecuado para precios. La asignación `Name = name` copia el parámetro del constructor a la propiedad del objeto.
 
+### Formas de crear una instancia con `new`
+
+La forma explícita escribe el tipo después de `new`:
+
+```csharp
+Product product = new Product("Monitor", 10, 3000m);
+```
+
+Cuando el tipo ya se puede deducir de la declaración de la variable, C# permite omitirlo después de `new`. Esta forma se llama **`new` con tipo de destino** (*target-typed `new`*):
+
+```csharp
+Product product = new("Monitor", 10, 3000m);
+```
+
+Ambas expresiones crean un `Product` y llaman al mismo constructor. También se puede usar con inicializadores de objeto:
+
+```csharp
+Product product = new()
+{
+    Name = "Monitor",
+    Stock = 10,
+    Price = 3000m
+};
+```
+
+El tipo de destino debe poder deducirse del contexto. Por eso `var product = new("Monitor", 10, 3000m);` no compila: `var` necesita que el tipo se deduzca de la expresión, pero `new(...)` necesita que el contexto le indique el tipo. En ese caso escribe `var product = new Product("Monitor", 10, 3000m);`.
+
+Hay otras sintaxis de inicialización que conviene distinguir:
+
+```csharp
+Product product = new Product("Monitor", 10, 3000m); // Constructor explícito.
+Product product = new("Monitor", 10, 3000m);         // Constructor, tipo inferido.
+User user = new User { Name = "Pedro", Age = 33 };   // Constructor sin parámetros e inicializador.
+User user = new() { Name = "Pedro", Age = 33 };      // La misma idea con tipo de destino.
+List<string> names = new() { "Ana", "Carlos" };     // Construye una lista y agrega elementos.
+string[] namesArray = new[] { "Ana", "Carlos" };     // El tipo del arreglo se infiere de los elementos.
+string[] namesShort = ["Ana", "Carlos"];             // Expresión de colección.
+```
+
+`new()` abrevia la creación de un objeto cuando el contexto ya determina el tipo. `[]` es una expresión de colección distinta: expresa los elementos de una colección y no es una abreviatura general de `new`. 
+
+## Clases, structs y records
+
+Los tres permiten crear tipos propios para agrupar datos, pero se comportan de manera distinta al asignarlos o compararlos.
+
+### Clase (`class`)
+
+Una clase es un tipo de referencia. Al asignar una variable a otra, se copia la referencia al mismo objeto. Es una buena opción para objetos con identidad propia, estado que cambia o comportamiento, como un usuario o un producto de inventario.
+
+```csharp
+class User
+{
+    public string? Name { get; set; }
+    public int Age { get; set; }
+
+    public void Greet()
+    {
+        Console.WriteLine($"Hola, soy {Name} y tengo {Age} años.");
+    }
+}
+
+User user = new User { Name = "Pedro", Age = 33 };
+user.Greet();
+```
+
+### Estructura (`struct`)
+
+Una estructura es un tipo de valor. Al asignarla a otra variable, se copia el valor; cada variable tiene su propia copia. Es adecuada para valores pequeños que se entienden por sus datos, como un punto con coordenadas. En general, conviene diseñar las estructuras para que sean inmutables y evitar cambiar sus datos después de crearlas.
+
+```csharp
+struct Point
+{
+    public int X { get; set; }
+    public int Y { get; set; }
+}
+
+Point point = new Point { X = 30, Y = 20 };
+Console.WriteLine($"Punto ({point.X}, {point.Y})");
+```
+
+### Record (`record`)
+
+Un `record` está pensado para representar datos. El compilador genera, entre otras cosas, una representación en texto útil y una comparación basada en los valores de sus miembros. `record` por sí solo declara un tipo de referencia; `record struct` declara un tipo de valor.
+
+```csharp
+record CellPhone(string Model, int Year);
+
+CellPhone phone = new("Nokia 225", 2026);
+Console.WriteLine(phone);
+```
+
+Este `record` posicional declara `Model` y `Year` a partir de sus parámetros. Al imprimirlo, se muestra una representación como `CellPhone { Model = Nokia 225, Year = 2026 }`.
+
+Como guía inicial: usa `class` para objetos con identidad, comportamiento o estado mutable; `struct` para valores pequeños que se copian como un todo; y `record` para datos donde resulta útil comparar por contenido. No elijas una estructura solo porque parezca una clase más ligera: sus reglas de copia son diferentes.
+
 ## Namespaces y directivas `using`
 
 Un `namespace` agrupa tipos relacionados y evita conflictos entre nombres. Con la sintaxis *file-scoped*, se escribe al inicio del archivo y termina en punto y coma:

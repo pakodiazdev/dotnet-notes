@@ -1,4 +1,6 @@
-﻿partial class Program
+﻿using HelloApp.Inventory;
+
+partial class Program
 {
     static void Main(string[] args)
     {
@@ -13,6 +15,7 @@
         // TypeDifference();
         // HandleNullable();
         // Array();
-        InventoryManager();
+         InventoryManager();
+        // InventoryApp.Main(args);
     }
 }

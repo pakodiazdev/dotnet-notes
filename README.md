@@ -104,6 +104,14 @@ string customerName = input ?? "Cliente"; // Valor alternativo si input es null.
 Console.WriteLine($"Hola {customerName}");
 ```
 
+El operador `!` al final de una expresión, como `Console.ReadLine()!`, es el **operador de supresión de null** (*null-forgiving operator*). Le indica al compilador que trate esa expresión como no nullable:
+
+```csharp
+string input = Console.ReadLine()!;
+```
+
+Este operador solo afecta al análisis de nulabilidad del compilador: no comprueba ni cambia el valor en tiempo de ejecución. Si `ReadLine()` devuelve `null`, `input` seguirá recibiendo `null`. Úsalo solo cuando tengas certeza de que el valor no será `null`; de lo contrario, maneja el caso con una comprobación o con `??`.
+
 
 ## Fechas con DateTime
 
@@ -146,6 +154,25 @@ Por ejemplo, `"0"` devuelve `true` y `"tres"` devuelve `false`, aunque en ambos 
 
 `"-2"` también se convierte correctamente. Si la cantidad de un pedido debe ser positiva, comprueba además que `inputInt > 0`.
 
+## Manejo de excepciones
+
+Una excepción representa un error que ocurre durante la ejecución. `try` contiene el código que podría producirla y `catch` permite manejar un tipo específico de excepción.
+
+```csharp
+string? input = Console.ReadLine();
+
+try
+{
+    int quantity = int.Parse(input ?? string.Empty);
+}
+catch (FormatException)
+{
+    Console.WriteLine("Escribe un número entero válido.");
+}
+```
+
+Para validar entradas esperadas del usuario, `int.TryParse()` suele ser más directo que usar excepciones: una entrada no numérica es un caso normal que se puede manejar sin lanzar una excepción. Evita capturar `Exception` si solo esperas un error concreto, porque podrías ocultar errores distintos.
+
 ## Métodos
 
 Un método agrupa instrucciones que realizan una tarea. Puede recibir datos mediante parámetros y devolver un resultado indicando el tipo antes del nombre. `void` significa que no devuelve ningún valor.
@@ -166,6 +193,94 @@ int index = FindProductIndex(["Monitor", "Mouse"], "Mouse"); // 1
 ```
 
 Separar tareas en métodos, por ejemplo mostrar el inventario y pedir el nombre del producto, ayuda a reutilizar el código y evita que una llamada muestre preguntas que no corresponden a esa operación.
+
+## Clases, propiedades y constructores
+
+Una clase define un tipo propio. Cada objeto creado a partir de ella puede guardar sus propios datos en propiedades. El constructor se ejecuta al crear el objeto y puede recibir los valores iniciales.
+
+```csharp
+Product product = new("Monitor", 10, 3000m);
+
+public class Product
+{
+    public string Name { get; set; }
+    public int Stock { get; set; }
+    public decimal Price { get; set; }
+
+    public Product(string name, int stock, decimal price)
+    {
+        Name = name;
+        Stock = stock;
+        Price = price;
+    }
+}
+```
+
+Por convención, las propiedades públicas usan `PascalCase`. `decimal` suele ser adecuado para precios. La asignación `Name = name` copia el parámetro del constructor a la propiedad del objeto.
+
+## Namespaces y directivas `using`
+
+Un `namespace` agrupa tipos relacionados y evita conflictos entre nombres. Con la sintaxis *file-scoped*, se escribe al inicio del archivo y termina en punto y coma:
+
+```csharp
+namespace HelloApp.Model;
+
+public class Product
+{
+}
+```
+
+La directiva `using` permite usar un tipo de otro namespace sin escribir su nombre completo. En un archivo con *file-scoped namespace* puede colocarse antes o después de la declaración del namespace; sigue un estilo consistente en el proyecto.
+
+```csharp
+using HelloApp.Model;
+
+namespace HelloApp.Inventory;
+
+class InventoryApp
+{
+    static void ShowProduct()
+    {
+        Product product = new("Monitor", 10, 3000m);
+        Console.WriteLine(product.Name);
+    }
+}
+```
+
+La carpeta ayuda a organizar los archivos, pero no declara automáticamente el namespace: se escribe explícitamente en el código.
+
+## Miembros estáticos y de instancia
+
+Un miembro `static` pertenece al tipo, no a un objeto concreto, y se llama usando el nombre de la clase. Un miembro de instancia pertenece a un objeto y se usa a través de ese objeto.
+
+```csharp
+BuyProductScreen.Display(product); // Método estático.
+Console.WriteLine(product.Name);   // Propiedad de una instancia.
+```
+
+Una clase `static` no se instancia y solo puede contener miembros estáticos. El estado estático se comparte entre todas las llamadas; si un método ya recibe un objeto como parámetro, normalmente es preferible pasarlo a los métodos que lo necesitan en vez de guardarlo en una propiedad estática.
+
+## Interfaces
+
+Una interfaz define un contrato: declara operaciones que una clase debe implementar. Por convención, sus nombres comienzan con `I`.
+
+```csharp
+public interface IProductRepository
+{
+    Product? FindByName(string name);
+}
+
+public class ProductRepository : IProductRepository
+{
+    public Product? FindByName(string name)
+    {
+        // Aquí se implementa la búsqueda.
+        return null;
+    }
+}
+```
+
+Los miembros declarados por la interfaz deben coincidir con las implementaciones de la clase. Una interfaz vacía no exige ninguna operación.
 
 ## Tipos de valor y referencia
 
@@ -430,6 +545,29 @@ else
 ```
 
 En un inventario con arreglos paralelos, el mismo índice identifica los datos relacionados: `products[productIndex]`, `stock[productIndex]` y `prices[productIndex]` corresponden al mismo producto. Por eso es importante comprobar que el índice sea válido antes de acceder a cualquiera de ellos.
+
+Cuando el arreglo contiene objetos, `System.Array.Find` puede devolver directamente el primer objeto que cumple una condición. Si no encuentra ninguno, devuelve `null`; por eso el resultado se declara como nullable (`Product?`) y se comprueba antes de usarlo.
+
+```csharp
+static Product? FindByName(Product[] products, string name)
+{
+    return System.Array.Find(
+        products,
+        product => string.Equals(
+            product.Name,
+            name,
+            StringComparison.OrdinalIgnoreCase));
+}
+
+Product? product = FindByName(products, "mouse");
+
+if (product is not null)
+{
+    Console.WriteLine(product.Name);
+}
+```
+
+`StringComparison.OrdinalIgnoreCase` compara nombres sin distinguir mayúsculas y minúsculas. Una búsqueda que devuelve el objeto es distinta de `Array.FindIndex`, que devuelve su posición o `-1`.
 
 ## Constantes
 

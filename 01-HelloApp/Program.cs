@@ -15,7 +15,8 @@ partial class Program
         // TypeDifference();
         // HandleNullable();
         // Array();
-         InventoryManager();
+        //InventoryManager();
         // InventoryApp.Main(args);
+        ListDictionary();
     }
 }

@@ -5,7 +5,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <StartupObject>HelloApp.Inventory.InventoryApp</StartupObject>
+    <!--StartupObject>HelloApp.Inventory.InventoryApp</StartupObject-->
+    <StartupObject>Program</StartupObject>
   </PropertyGroup>
 
 </Project>

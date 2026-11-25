@@ -569,6 +569,62 @@ if (product is not null)
 
 `StringComparison.OrdinalIgnoreCase` compara nombres sin distinguir mayúsculas y minúsculas. Una búsqueda que devuelve el objeto es distinta de `Array.FindIndex`, que devuelve su posición o `-1`.
 
+## Listas `List<T>`
+
+`List<T>` es una colección ordenada y de tamaño variable. A diferencia de un arreglo, puede crecer o reducirse mientras se ejecuta el programa. `T` representa el tipo de elementos que guarda la lista.
+
+```csharp
+List<string> names = new List<string> { "Ana", "Carlos", "Juan" };
+
+names.Add("Lucia"); // Agrega un elemento al final.
+Console.WriteLine($"Total: {names.Count}"); // Cantidad actual de elementos.
+
+foreach (string name in names)
+{
+    Console.WriteLine(name);
+}
+
+names.Remove("Ana"); // Quita la primera coincidencia; devuelve true si la encontró.
+bool isPresent = names.Contains("Ana");
+```
+
+La colección conserva el orden de sus elementos. Se puede acceder por índice, desde `0`, igual que en un arreglo. `Count` indica cuántos elementos contiene actualmente; `Length` se usa para consultar el tamaño de un arreglo.
+
+## Diccionarios `Dictionary<TKey, TValue>`
+
+`Dictionary<TKey, TValue>` guarda pares de clave y valor. Cada clave debe ser única; se usa la clave para encontrar el valor asociado, en vez de buscarlo por posición.
+
+```csharp
+Dictionary<int, string> students = new Dictionary<int, string>
+{
+    { 1, "Ana" },
+    { 2, "Felipe" },
+    { 3, "Elena" }
+};
+
+Console.WriteLine(students[1]); // Ana
+
+foreach (KeyValuePair<int, string> student in students)
+{
+    Console.WriteLine($"ID: {student.Key}, Nombre: {student.Value}");
+}
+```
+
+En el ejemplo, `int` es el tipo de la clave (`TKey`) y `string` el tipo del valor (`TValue`). Si se consulta una clave que no existe con `students[key]`, se lanza `KeyNotFoundException`. Para comprobar y obtener un valor sin provocar esa excepción, se puede usar `TryGetValue`:
+
+```csharp
+if (students.TryGetValue(1, out string? studentName))
+{
+    Console.WriteLine(studentName);
+}
+else
+{
+    Console.WriteLine("No existe un estudiante con ese ID.");
+}
+```
+
+Usa una lista cuando importe mantener elementos en orden y acceder a ellos por posición; usa un diccionario cuando necesites localizar valores mediante una clave única.
+
 ## Constantes
 
 Una costante es un dato que su valor no se puede cambiar una vez inicializado se usa la palabra `const` seguido de una tipica declaracion ` tipo identificador = valor `, la nomeclatura sigue la nomeclatura de nombramiento de propiedades o variables local segun la ubicacion de su declaración.

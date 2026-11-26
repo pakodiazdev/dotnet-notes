@@ -141,9 +141,49 @@ string formattedDay = day.ToString("dd'/'MM'/'yyyy");
 Console.WriteLine(formattedDay); // 10/08/2026 con el calendario gregoriano.
 ```
 
-## Método `int.TryParse()`
+## Conversiones de tipos
 
-`int.TryParse()` intenta convertir un texto a un `int`. Devuelve `true` si la conversión tiene éxito y escribe el número en la variable que se pasa con `out`. Si la conversión falla, devuelve `false` y deja esa variable en `0`.
+Una conversión cambia un valor de un tipo a otro. Según el caso, C# puede realizarla automáticamente, o podemos pedirla de forma explícita.
+
+### Conversión implícita
+
+C# convierte automáticamente cuando existe una conversión permitida entre los tipos. Por ejemplo, un `int` se puede convertir a `double`:
+
+```csharp
+int number = 42;
+double decimalNumber = number;
+```
+
+### Cast o conversión explícita
+
+Un cast indica explícitamente el tipo al que queremos convertir. Al convertir un número decimal a entero, se descarta la parte decimal: se trunca hacia cero, no se redondea.
+
+```csharp
+double decimalNumber = 40.7;
+int integerNumber = (int)decimalNumber; // 40
+```
+
+### `Convert`
+
+`Convert` es una clase de .NET con métodos para convertir valores entre tipos. Por ejemplo, `Convert.ToInt32(double)` redondea al entero más cercano. Si el valor queda exactamente a la mitad, redondea al entero par más cercano:
+
+```csharp
+int rounded = Convert.ToInt32(50.8); // 51
+int midpointToEven = Convert.ToInt32(50.5); // 50
+int casted = (int)50.8; // 50: trunca hacia cero.
+```
+
+Por eso `Convert.ToInt32` y `(int)` no siempre producen el mismo resultado. `Convert.ToInt32` puede lanzar `OverflowException` si el valor está fuera del rango de `int`.
+
+### `int.Parse()` y `int.TryParse()`
+
+`int.Parse()` convierte una cadena con formato de entero válido a `int`. Si la cadena no tiene un formato válido, lanza `FormatException`; si el número queda fuera del rango de `int`, lanza `OverflowException`.
+
+```csharp
+int parsedNumber = int.Parse("123"); // 123
+```
+
+Si el texto viene de una entrada del usuario, normalmente conviene `int.TryParse()`: intenta convertirlo y devuelve `true` o `false`, sin lanzar una excepción si no es un entero válido. Si la conversión falla, el valor de salida queda en `0`, así que hay que revisar el `bool` devuelto.
 
 ```csharp
 string? input = Console.ReadLine();

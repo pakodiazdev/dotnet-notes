@@ -32,7 +32,9 @@ partial class Program
         // ConversionToDateTime();
         // Functions();
         // HomeWork4();
-        Tuples();
+        // Tuples();
+
+        AnonimusFunctions();
         #endregion
     }
 }

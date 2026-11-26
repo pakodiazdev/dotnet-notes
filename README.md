@@ -293,6 +293,30 @@ for (int i = 1; i <= number; i++)
 }
 ```
 
+## Delegados, funciones anónimas y expresiones lambda
+
+Un delegado define el tipo de una operación: qué parámetros recibe y qué valor devuelve. Una variable de ese tipo puede guardar una referencia a un método u otra función y luego invocarla.
+
+`Func<TEntrada, TResultado>` es un delegado genérico incluido en .NET. Sus tipos indican primero los parámetros y al final el tipo que devuelve. Por ejemplo, `Func<int, int>` recibe un `int` y devuelve un `int`:
+
+```csharp
+Func<int, int> square = delegate (int number)
+{
+    return number * number;
+};
+
+Console.WriteLine(square(5)); // 25
+```
+
+La expresión `delegate (...) { ... }` crea una función anónima: una función sin nombre que puedo asignar al delegado. Una expresión lambda permite escribir una operación similar de forma más concisa:
+
+```csharp
+Func<int, int> lambdaSquare = x => x * x;
+Console.WriteLine(lambdaSquare(10)); // 100
+```
+
+En `x => x * x`, `x` es el parámetro y la expresión a la derecha de `=>` es el resultado. Como hay una sola expresión, no hacen falta llaves ni `return`. En este ejemplo, la lambda expresa la misma operación que la función anónima anterior. En general, las lambdas también pueden capturar variables del contexto, así que no siempre son solo un reemplazo textual.
+
 ## Tuplas
 
 Una tupla agrupa varios valores en una sola variable, sin tener que crear una clase aparte. Puedo acceder a sus elementos por posición con `Item1`, `Item2`, etc.:
@@ -986,6 +1010,33 @@ bool isPresent = names.Contains("Ana");
 ```
 
 La colección conserva el orden de sus elementos. Se puede acceder por índice, desde `0`, igual que en un arreglo. `Count` indica cuántos elementos contiene actualmente; `Length` se usa para consultar el tamaño de un arreglo.
+
+### Filtrar elementos con `Where`
+
+`Where` filtra una colección según una condición y devuelve los elementos que la cumplen. La condición puede escribirse con una expresión lambda:
+
+```csharp
+List<int> numbers = [1, 2, 3, 4, 5];
+var evenNumbers = numbers.Where(number => number % 2 == 0);
+```
+
+`Where` no modifica la lista original. Devuelve una secuencia que se evalúa cuando se recorre, por ejemplo, al imprimirla o enumerarla:
+
+```csharp
+foreach (int number in evenNumbers)
+{
+    Console.WriteLine(number);
+}
+```
+
+### Unir elementos con `string.Join`
+
+`string.Join` junta los elementos de una colección en un solo texto e inserta el separador entre ellos:
+
+```csharp
+Console.WriteLine(string.Join(", ", numbers));     // 1, 2, 3, 4, 5
+Console.WriteLine(string.Join(", ", evenNumbers)); // 2, 4
+```
 
 ## Diccionarios `Dictionary<TKey, TValue>`
 

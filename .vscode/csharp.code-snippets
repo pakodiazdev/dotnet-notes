@@ -1,0 +1,52 @@
+{
+  "Console.WriteLine sin System": {
+    "scope": "csharp",
+    "prefix": "cw",
+    "body": "Console.WriteLine($1);",
+    "description": "Inserta Console.WriteLine sin el prefijo System"
+  },
+  "Console.WriteLine interpolado": {
+    "scope": "csharp",
+    "prefix": "cwi",
+    "body": "Console.WriteLine($\"$1\");",
+    "description": "Inserta Console.WriteLine con una cadena interpolada"
+  },
+  "WriteLine": {
+    "scope": "csharp",
+    "prefix": "wl",
+    "body": "WriteLine(\"$1\");",
+    "description": "Inserta WriteLine"
+  },
+  "WriteLine interpolado": {
+    "scope": "csharp",
+    "prefix": "wli",
+    "body": "WriteLine($\"$1\");",
+    "description": "Inserta WriteLine con una cadena interpolada"
+  },
+  "Write": {
+    "scope": "csharp",
+    "prefix": "w",
+    "body": "Write($1);",
+    "description": "Inserta Write"
+  },
+  "Write interpolado": {
+    "scope": "csharp",
+    "prefix": "wi",
+    "body": "Write($\"$1\");",
+    "description": "Inserta Write con una cadena interpolada"
+  },
+  "Partial Program con método del archivo": {
+    "scope": "csharp",
+    "prefix": "ppc",
+    "body": [
+      "partial class Program",
+      "{",
+      "    static void ${TM_FILENAME_BASE}()",
+      "    {",
+      "        $0",
+      "    }",
+      "}"
+    ],
+    "description": "Crea partial class Program y un método con el nombre base del archivo"
+  }
+}

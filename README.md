@@ -27,6 +27,14 @@ de varias líneas.
 */
 ```
 
+Las directivas `#region` y `#endregion` permiten agrupar y plegar código en el editor. Solo ayudan a organizar visualmente el archivo: no cambian cómo se ejecuta el programa.
+
+```csharp
+#region Sección de ejemplos
+// Código que puedo plegar o desplegar en VS Code.
+#endregion
+```
+
 ## Tipos de datos
 
 ### Números
@@ -564,6 +572,72 @@ do
     }
 } while (!exit);
 ```
+
+### Controlar las vueltas de un bucle
+
+`continue` omite el resto del código de la vuelta actual y pasa a la siguiente. Sirve, por ejemplo, para imprimir `Fizz` cuando el número es divisible entre 3 y saltarse las demás comprobaciones de esa vuelta.
+
+```csharp
+for (int i = 1; i <= 10; i++)
+{
+    if (i % 3 == 0)
+    {
+        Console.WriteLine("Fizz");
+        continue;
+    }
+
+    Console.WriteLine(i);
+}
+```
+
+`break` termina el bucle completo. `continue` no lo termina: solo avanza a la próxima vuelta.
+
+### Bucles infinitos
+
+Un bucle infinito repite su bloque sin que una condición llegue a ser falsa. Puede escribirse intencionalmente con `while (true)` o `for (;;)`.
+
+```csharp
+while (true)
+{
+    // Repetir hasta que una condición interna ejecute break o return.
+}
+```
+
+Úsalo solo cuando haya una salida clara, por ejemplo una tecla para terminar. Si no hay salida, el programa seguirá ejecutando el bucle.
+
+### Leer una tecla con `Console.ReadKey`
+
+`Console.ReadKey()` espera a que se presione una tecla y devuelve información sobre ella. Con `true` evita que la tecla aparezca escrita en la consola; `.Key` permite revisar cuál tecla se presionó.
+
+```csharp
+ConsoleKey key = Console.ReadKey(true).Key;
+
+if (key == ConsoleKey.Escape)
+{
+    Console.WriteLine("Se presionó Escape.");
+}
+```
+
+Esto sirve para interacciones donde no se necesita escribir una línea completa, como salir de un juego al presionar Escape.
+
+### `return` para salir de un método
+
+`return` termina el método actual inmediatamente. Si el método devuelve un valor, `return` también entrega ese valor; en un método `void`, se puede usar solo para salir antes de llegar al final.
+
+```csharp
+static void WaitForEscape()
+{
+    while (true)
+    {
+        if (Console.ReadKey(true).Key == ConsoleKey.Escape)
+        {
+            return; // Sale de WaitForEscape, no solo del while.
+        }
+    }
+}
+```
+
+Usa `break` si quieres salir del bucle y continuar con el código que está después. Usa `return` si quieres terminar el método completo.
 
 ## Operador de coalecencia nulla ??
 

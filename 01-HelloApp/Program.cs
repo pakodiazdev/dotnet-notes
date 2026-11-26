@@ -4,6 +4,7 @@ partial class Program
 {
     static void Main(string[] args)
     {
+        #region Seccion 02
         // Variables();
         // DataTypes();
         // ShowStringType();
@@ -20,10 +21,13 @@ partial class Program
         // ListDictionary();
         // DataStructures();
         // Generics();
-
-        // Seccion 2
+        #endregion
+        #region Seccion 03
         // Conditionals();
         // Loops();
-        FizzBuzz();
+        // FizzBuzz();
+        // LoopControlExamples();
+        LoopGame();
+        #endregion
     }
 }

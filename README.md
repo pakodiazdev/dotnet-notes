@@ -720,6 +720,62 @@ else
 
 Usa una lista cuando importe mantener elementos en orden y acceder a ellos por posición; usa un diccionario cuando necesites localizar valores mediante una clave única.
 
+## Genéricos
+
+Los genéricos permiten escribir una clase o método que pueda trabajar con distintos tipos, sin tener que duplicar el mismo código para `int`, `string` u otros tipos. El tipo se representa con un parámetro, normalmente `T`.
+
+Por ejemplo, este método recibe un arreglo de cualquier tipo y devuelve cuántos elementos tiene:
+
+```csharp
+static int GetArrayLength<T>(T[] array)
+{
+    return array.Length;
+}
+
+string[] names = ["Juan", "Luis", "Diana"];
+int[] numbers = [1, 15, 20, 25, 50];
+
+Console.WriteLine(GetArrayLength(names));   // 3
+Console.WriteLine(GetArrayLength(numbers)); // 5
+```
+
+`<T>` declara el parámetro de tipo del método. Al llamarlo, el compilador deduce `T` del argumento: para `names`, `T` es `string`; para `numbers`, `T` es `int`. También se puede indicar el tipo explícitamente:
+
+```csharp
+Console.WriteLine(GetArrayLength<string>(names));
+Console.WriteLine(GetArrayLength<int>(numbers));
+```
+
+La ventaja es que se escribe una sola implementación y se reutiliza con varios tipos. Si un método necesita operaciones especiales sobre `T`, el compilador no puede asumir que esas operaciones existen; más adelante se pueden usar restricciones (`where`) para indicar qué tipos acepta el genérico.
+
+### Clases genéricas
+
+Una clase también puede recibir un parámetro de tipo. Así puede guardar o procesar distintos tipos de datos sin crear una clase diferente para cada uno.
+
+```csharp
+class Box<T>
+{
+    public T? Content { get; set; }
+
+    public void Show()
+    {
+        Console.WriteLine($"Contenido: {Content}");
+    }
+}
+```
+
+Al crear el objeto se indica qué tipo tendrá `T`. Por ejemplo, `Box<int>` guarda un entero y `Box<string>` guarda texto:
+
+```csharp
+Box<int> numberBox = new Box<int> { Content = 50 };
+Box<string> stringBox = new Box<string> { Content = "Hola, mundo" };
+
+numberBox.Show();  // Contenido: 50
+stringBox.Show();  // Contenido: Hola, mundo
+```
+
+En cada objeto, `T` queda reemplazado por el tipo indicado entre `< >`. `T?` permite que `Content` también tenga el valor `null` cuando el tipo lo admite; con tipos de valor como `int`, para permitir null se usa `int?`.
+
 ## Constantes
 
 Una costante es un dato que su valor no se puede cambiar una vez inicializado se usa la palabra `const` seguido de una tipica declaracion ` tipo identificador = valor `, la nomeclatura sigue la nomeclatura de nombramiento de propiedades o variables local segun la ubicacion de su declaración.

@@ -18,6 +18,7 @@ partial class Program
         //InventoryManager();
         // InventoryApp.Main(args);
         // ListDictionary();
-        DataStructures();
+        // DataStructures();
+        Generics();
     }
 }

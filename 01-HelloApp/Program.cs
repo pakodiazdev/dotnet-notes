@@ -31,7 +31,8 @@ partial class Program
         // Conversion();
         // ConversionToDateTime();
         // Functions();
-        HomeWork4();
+        // HomeWork4();
+        Tuples();
         #endregion
     }
 }

@@ -293,6 +293,66 @@ for (int i = 1; i <= number; i++)
 }
 ```
 
+## Tuplas
+
+Una tupla agrupa varios valores en una sola variable, sin tener que crear una clase aparte. Puedo acceder a sus elementos por posición con `Item1`, `Item2`, etc.:
+
+```csharp
+(int, string) person = (42, "Hola");
+Console.WriteLine($"{person.Item1}, {person.Item2}");
+```
+
+También puedo ponerle nombre a cada elemento para que quede más claro qué representa:
+
+```csharp
+(int Number, string Text) person = (42, "Hola");
+Console.WriteLine($"{person.Number}, {person.Text}");
+```
+
+Los nombres ayudan a leer el código, pero no cambian el tipo ni el valor del elemento. Dos tuplas con los mismos tipos y en el mismo orden son compatibles aunque sus nombres sean distintos.
+
+Un método puede devolver una tupla para entregar varios resultados juntos:
+
+```csharp
+static (int Sum, int Sub) Operations(int a, int b)
+{
+    return (a + b, a - b);
+}
+
+var result = Operations(20, 10);
+Console.WriteLine($"Suma: {result.Sum}, Resta: {result.Sub}");
+```
+
+Puedo separar los elementos de una tupla en variables con una **deconstrucción**:
+
+```csharp
+(int sum, int sub) = Operations(30, 50);
+```
+
+Si solo necesito algunos elementos, puedo descartar los demás con `_`:
+
+```csharp
+var (sum, _) = Operations(30, 50);
+```
+
+También puedo deconstruir sobre variables que ya existen:
+
+```csharp
+int sum;
+int sub;
+(sum, sub) = Operations(30, 50);
+```
+
+Las tuplas con los mismos tipos de elementos se pueden comparar elemento por elemento con `==` y `!=`. Los nombres no participan en la comparación:
+
+```csharp
+var first = (Number: 5, Text: "Hola");
+var second = (Value: 5, Message: "Hola");
+bool areEqual = first == second; // true
+```
+
+Conviene usar tuplas para agrupar unos pocos valores relacionados de manera puntual o devolver varios resultados sencillos. Si esos datos representan un concepto importante, tienen comportamiento o se usan en varias partes del programa, una clase o un `record` suele dejar más claro qué significan.
+
 ## Clases, propiedades y constructores
 
 Una clase define un tipo propio. Cada objeto creado a partir de ella puede guardar sus propios datos en propiedades. El constructor se ejecuta al crear el objeto y puede recibir los valores iniciales.

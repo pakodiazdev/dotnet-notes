@@ -23,6 +23,7 @@ partial class Program
 
         // Seccion 2
         // Conditionals();
-        Loops();
+        // Loops();
+        FizzBuzz();
     }
 }

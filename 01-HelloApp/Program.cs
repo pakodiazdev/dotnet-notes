@@ -29,7 +29,9 @@ partial class Program
         // LoopControlExamples();
         // LoopGame();
         // Conversion();
-        ConversionToDateTime();
+        // ConversionToDateTime();
+        // Functions();
+        HomeWork4();
         #endregion
     }
 }

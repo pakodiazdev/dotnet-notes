@@ -258,6 +258,41 @@ int index = FindProductIndex(["Monitor", "Mouse"], "Mouse"); // 1
 
 Separar tareas en métodos, por ejemplo mostrar el inventario y pedir el nombre del producto, ayuda a reutilizar el código y evita que una llamada muestre preguntas que no corresponden a esa operación.
 
+### Parámetros opcionales y argumentos con nombre
+
+Un parámetro puede tener un valor por defecto. Si no mando ese argumento al método, se usa ese valor:
+
+```csharp
+static void PrintMultiplicationTable(int number, int tableLimit = 10)
+{
+    // Imprimir la tabla...
+}
+
+PrintMultiplicationTable(5);     // Usa tableLimit = 10.
+PrintMultiplicationTable(5, 20); // Usa tableLimit = 20.
+```
+
+También puedo mandar argumentos con nombre. Así queda claro qué valor corresponde a cada parámetro, y puedo cambiar el orden:
+
+```csharp
+PrintMultiplicationTable(number: 5, tableLimit: 7);
+PrintMultiplicationTable(tableLimit: 7, number: 5);
+```
+
+### Acumulador
+
+Un acumulador guarda un resultado que se va actualizando en cada vuelta. En la tabla de factoriales, `pr` guarda el factorial anterior para calcular el siguiente:
+
+```csharp
+int pr = 1;
+
+for (int i = 1; i <= number; i++)
+{
+    int factorial = i * pr;
+    pr = factorial;
+}
+```
+
 ## Clases, propiedades y constructores
 
 Una clase define un tipo propio. Cada objeto creado a partir de ella puede guardar sus propios datos en propiedades. El constructor se ejecuta al crear el objeto y puede recibir los valores iniciales.

@@ -19,6 +19,9 @@ partial class Program
         // InventoryApp.Main(args);
         // ListDictionary();
         // DataStructures();
-        Generics();
+        // Generics();
+
+        // Seccion 2
+        Conditionals();
     }
 }

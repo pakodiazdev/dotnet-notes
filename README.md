@@ -470,6 +470,22 @@ else
 
 Prueba con `5`, `-5` y `0` para recorrer las tres ramas.
 
+### Operador condicional o ternario `?:`
+
+El operador condicional `?:`, también conocido como **operador ternario** porque tiene tres partes, permite elegir entre dos valores según una condición en una sola expresión:
+
+```csharp
+int age = 19;
+
+string message = age >= 18
+    ? "Eres mayor de edad"
+    : "Eres menor de edad";
+
+Console.WriteLine(message);
+```
+
+La condición va antes de `?`; el valor después de `?` se usa si es verdadera, y el valor después de `:` si es falsa. Es equivalente a asignar el resultado con `if` y `else`. Úsalo para decisiones cortas entre dos valores; si cada caso necesita varias instrucciones o la condición se complica, `if` y `else` suele leerse mejor.
+
 [Condicionales en C# · Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/csharp/language-reference/statements/selection-statements)
 
 ## Bucles

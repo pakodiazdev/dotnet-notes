@@ -28,7 +28,8 @@ partial class Program
         // FizzBuzz();
         // LoopControlExamples();
         // LoopGame();
-        Conversion();
+        // Conversion();
+        ConversionToDateTime();
         #endregion
     }
 }

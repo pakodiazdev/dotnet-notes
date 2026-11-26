@@ -141,6 +141,22 @@ string formattedDay = day.ToString("dd'/'MM'/'yyyy");
 Console.WriteLine(formattedDay); // 10/08/2026 con el calendario gregoriano.
 ```
 
+### Convertir texto a `DateTime`
+
+`DateTime.Parse()` analiza una cadena y devuelve un valor `DateTime`. La cultura actual influye en cómo se interpreta el texto: en este ejemplo, `es-MX` permite reconocer el nombre del mes en español.
+
+```csharp
+using System.Globalization;
+
+CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("es-MX");
+
+DateTime birthday = DateTime.Parse("02 Marzo 2025");
+Console.WriteLine(birthday);
+Console.WriteLine($"{birthday:D}");
+```
+
+Al mostrar el valor, la cultura también influye en su representación. `D` es el formato estándar de fecha larga; en una cadena interpolada, `:D` aplica ese formato al valor. `DateTime.Parse()` lanza una excepción si no puede interpretar el texto como una fecha válida para la cultura actual.
+
 ## Conversiones de tipos
 
 Una conversión cambia un valor de un tipo a otro. Según el caso, C# puede realizarla automáticamente, o podemos pedirla de forma explícita.

@@ -5,8 +5,8 @@ partial class Program
         string[] names = ["Juan", "Luis", "Diana"];
         int[] numbers = [1, 15, 20, 25, 50];
 
-        Console.WriteLine($"Tamaño del arreglo númerico {GetArrayLength(numbers)}");
-        Console.WriteLine($"Tamaño del arreglo de string {GetArrayLength(names)}");
+        WriteLine($"Tamaño del arreglo númerico {GetArrayLength(numbers)}");
+        WriteLine($"Tamaño del arreglo de string {GetArrayLength(names)}");
 
         Box<int> numberBox = new Box<int> { Content=50 };
         Box<string> stringBox = new Box<string> { Content="Hola Generic wordl" };
@@ -27,6 +27,6 @@ class Box<T>
 
     public void Show()
     {
-        Console.WriteLine($"Conteniedo: {Content}");
+        WriteLine($"Conteniedo: {Content}");
     }
 }

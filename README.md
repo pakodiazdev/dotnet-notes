@@ -344,6 +344,26 @@ class InventoryApp
 
 La carpeta ayuda a organizar los archivos, pero no declara automáticamente el namespace: se escribe explícitamente en el código.
 
+### `using static`
+
+La directiva `using static` permite usar los miembros estáticos de un tipo sin escribir el nombre del tipo en cada llamada. Por ejemplo, `Console.WriteLine()` se puede escribir como `WriteLine()` si importas estáticamente `System.Console`:
+
+```csharp
+using static System.Console;
+
+WriteLine("Hola");
+```
+
+También se puede configurar en el archivo `.csproj` para que aplique a todos los archivos del proyecto:
+
+```xml
+<ItemGroup>
+  <Using Include="System.Console" Static="true" />
+</ItemGroup>
+```
+
+Con esta configuración puedes llamar `WriteLine()` directamente en los archivos C# del proyecto, sin agregar `using static` en cada uno. Esto no es lo mismo que `using System;`: esa directiva permite usar tipos como `Console` sin escribir `System.Console`, mientras que `using static System.Console` permite usar directamente miembros estáticos como `WriteLine`. Si un nombre de miembro se vuelve ambiguo, escribe el nombre completo del tipo, por ejemplo `Console.WriteLine()`.
+
 ## Miembros estáticos y de instancia
 
 Un miembro `static` pertenece al tipo, no a un objeto concreto, y se llama usando el nombre de la clase. Un miembro de instancia pertenece a un objeto y se usa a través de ese objeto.

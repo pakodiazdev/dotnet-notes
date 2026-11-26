@@ -22,6 +22,7 @@ partial class Program
         // Generics();
 
         // Seccion 2
-        Conditionals();
+        // Conditionals();
+        Loops();
     }
 }

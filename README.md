@@ -490,25 +490,66 @@ La condición va antes de `?`; el valor después de `?` se usa si es verdadera, 
 
 ## Bucles
 
-Los bucles repiten instrucciones. Usa `for` cuando necesites recorrer un arreglo por índice, `foreach` cuando solo necesites leer sus elementos y `while` o `do-while` para repetir una acción mientras se cumpla una condición.
+Los bucles repiten instrucciones. `while` y `do-while` repiten mientras una condición sea verdadera; `for` es útil cuando se conoce el número de iteraciones o se necesita un índice; `foreach` recorre directamente los elementos de un arreglo o una lista.
 
 ```csharp
-string[] products = ["Monitor", "Mouse", "Keyboard"];
-
-// for permite usar el índice para consultar arreglos relacionados.
-for (int i = 0; i < products.Length; i++)
+// while revisa la condición antes de entrar al bloque.
+int counter = 1;
+while (counter <= 5)
 {
-    Console.WriteLine(products[i]);
+    Console.WriteLine($"Iteración: {counter}");
+    counter++;
 }
 
-// foreach recorre directamente cada elemento.
-foreach (string product in products)
+// do-while ejecuta el bloque al menos una vez y luego revisa la condición.
+int number = 0;
+do
 {
-    Console.WriteLine(product);
+    Console.WriteLine($"Número: {number}");
+    number++;
+} while (number < 3);
+```
+
+En cada vuelta de `while` o `do-while`, algo debe hacer que la condición pueda cambiar; si nunca cambia, el bucle puede ser infinito. `counter++` aumenta la variable en uno.
+
+`for` reúne en una sola línea la inicialización, la condición y el paso que se ejecuta al terminar cada vuelta:
+
+```csharp
+for (int i = 0; i < 5; i++)
+{
+    Console.WriteLine($"Iteración: {i}");
 }
 ```
 
-`do-while` ejecuta el bloque al menos una vez y luego comprueba la condición. Es útil para mostrar un menú y repetirlo hasta que el usuario elija salir. `break` termina el bucle actual.
+En este ejemplo, `i` empieza en `0`, el bucle continúa mientras `i < 5` y `i++` aumenta el índice al terminar cada vuelta.
+
+Para recorrer un arreglo por índice, usa `for`. Así puedes consultar una posición concreta o arreglos relacionados que comparten los mismos índices:
+
+```csharp
+string[] fruits = ["Manzana", "Pera", "Piña"];
+
+for (int i = 0; i < fruits.Length; i++)
+{
+    Console.WriteLine(fruits[i]);
+}
+```
+
+Si solo necesitas leer cada elemento, `foreach` evita manejar el índice manualmente. Sirve tanto para arreglos como para listas:
+
+```csharp
+foreach (string fruit in fruits)
+{
+    Console.WriteLine(fruit);
+}
+
+List<string> names = ["Pedro", "Luis", "Nancy"];
+foreach (string name in names)
+{
+    Console.WriteLine(name);
+}
+```
+
+`do-while` es útil para mostrar un menú al menos una vez y repetirlo hasta que el usuario elija salir. `break` termina inmediatamente el bucle actual.
 
 ```csharp
 bool exit = false;

@@ -33,8 +33,10 @@ partial class Program
         // Functions();
         // HomeWork4();
         // Tuples();
-
-        AnonimusFunctions();
+        // AnonimusFunctions();
+        #endregion
+        #region Seccion 04
+        TestingClass();
         #endregion
     }
 }

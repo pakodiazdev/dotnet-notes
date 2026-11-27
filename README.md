@@ -379,27 +379,40 @@ Conviene usar tuplas para agrupar unos pocos valores relacionados de manera punt
 
 ## Clases, propiedades y constructores
 
-Una clase define un tipo propio. Cada objeto creado a partir de ella puede guardar sus propios datos en propiedades. El constructor se ejecuta al crear el objeto y puede recibir los valores iniciales.
+Una clase define un tipo propio. Cada objeto creado a partir de ella es una **instancia** con sus propios datos. Las propiedades representan su estado, los constructores preparan el objeto al crearlo y los métodos definen acciones que puede realizar.
 
 ```csharp
-Product product = new("Monitor", 10, 3000m);
-
-public class Product
+class Vehicle
 {
-    public string Name { get; set; }
-    public int Stock { get; set; }
-    public decimal Price { get; set; }
+    public string? Brand { get; set; }
+    public string? Model { get; set; }
+    public int Year { get; set; }
 
-    public Product(string name, int stock, decimal price)
+    public Vehicle() { }
+
+    public Vehicle(string brand, string model, int year)
     {
-        Name = name;
-        Stock = stock;
-        Price = price;
+        Brand = brand;
+        Model = model;
+        Year = year;
+    }
+
+    public void ShowInfo()
+    {
+        Console.WriteLine($"Este vehículo es un {Brand} {Model} del año {Year}.");
     }
 }
+
+Vehicle toyota = new Vehicle("Toyota", "Corolla", 2021);
+Vehicle honda = new Vehicle { Brand = "Honda", Model = "Civic", Year = 2019 };
+
+toyota.ShowInfo();
+honda.ShowInfo();
 ```
 
-Por convención, las propiedades públicas usan `PascalCase`. `decimal` suele ser adecuado para precios. La asignación `Name = name` copia el parámetro del constructor a la propiedad del objeto.
+`Vehicle` es la clase; `toyota` y `honda` son instancias distintas y cada una tiene sus propios valores. El constructor `Vehicle(string, string, int)` recibe los datos al crear el objeto. Como también existe `Vehicle()` sin parámetros, la clase tiene **sobrecarga de constructores**: se pueden definir varios constructores con diferentes listas de parámetros y C# elige cuál llamar según los argumentos.
+
+El inicializador de objeto de `honda` llama al constructor sin parámetros y después asigna las propiedades indicadas. `ShowInfo()` es un método de instancia: se llama desde un objeto y puede usar sus propiedades. Por convención, las propiedades públicas usan `PascalCase`.
 
 ### Formas de crear una instancia con `new`
 

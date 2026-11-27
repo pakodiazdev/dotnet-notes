@@ -36,7 +36,8 @@ partial class Program
         // AnonimusFunctions();
         #endregion
         #region Seccion 04
-        TestingClass();
+        // TestingClass();
+        Properties();
         #endregion
     }
 }

@@ -414,6 +414,42 @@ honda.ShowInfo();
 
 El inicializador de objeto de `honda` llama al constructor sin parámetros y después asigna las propiedades indicadas. `ShowInfo()` es un método de instancia: se llama desde un objeto y puede usar sus propiedades. Por convención, las propiedades públicas usan `PascalCase`.
 
+### Getters y setters en propiedades
+
+`get` y `set` son los accesores de una propiedad. `get` permite leer su valor y `set` permite asignarlo. Si una propiedad solo tiene `get`, se puede leer, pero no asignar desde afuera. Su valor puede inicializarse al declararla o desde el constructor:
+
+```csharp
+public string Category { get; } = "Vertebrado";
+public string Habitat { get; }
+
+public Animal(string habitat)
+{
+    Habitat = habitat;
+}
+```
+
+También puedo escribir los accesores manualmente para validar el valor antes de guardarlo. En el `set`, `value` representa el nuevo valor que se intenta asignar:
+
+```csharp
+private int age;
+
+public int Age
+{
+    get { return age; }
+    set
+    {
+        if (value < 0)
+        {
+            throw new ArgumentException("La edad no puede ser negativa.");
+        }
+
+        age = value;
+    }
+}
+```
+
+Así, la propiedad controla su propio valor: cada asignación a `Age` pasa por la validación y no permite una edad negativa. `age` es un campo privado que guarda el valor; `Age` es la propiedad pública que expone el acceso.
+
 ### Formas de crear una instancia con `new`
 
 La forma explícita escribe el tipo después de `new`:

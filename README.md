@@ -26,6 +26,7 @@
 - <a id="toc-métodos"></a>[Métodos](#métodos)
   - [Sobrecarga de métodos](#sobrecarga-de-métodos)
   - [Parámetros opcionales y argumentos con nombre](#parámetros-opcionales-y-argumentos-con-nombre)
+  - [Encadenar métodos](#encadenar-métodos)
   - [Acumulador](#acumulador)
 - <a id="toc-delegados-funciones-anónimas-y-expresiones-lambda"></a>[Delegados, funciones anónimas y expresiones lambda](#delegados-funciones-anónimas-y-expresiones-lambda)
 - <a id="toc-tuplas"></a>[Tuplas](#tuplas)
@@ -39,6 +40,9 @@
   - [Estructura (`struct`)](#estructura-struct)
   - [Record (`record`)](#record-record)
 - <a id="toc-namespaces-y-directivas-using"></a>[Namespaces y directivas `using`](#namespaces-y-directivas-using)
+  - [Namespace con bloque](#namespace-con-bloque)
+  - [Importar con alias](#importar-con-alias)
+  - [Clases en el namespace global](#clases-en-el-namespace-global)
   - [`using static`](#using-static)
 - <a id="toc-miembros-estáticos-y-de-instancia"></a>[Miembros estáticos y de instancia](#miembros-estáticos-y-de-instancia)
 - <a id="toc-interfaces"></a>[Interfaces](#interfaces)
@@ -398,6 +402,29 @@ HogwartsProfessor professor = new(
     name: "Severus Snape"
 );
 ```
+
+### Encadenar métodos
+
+Si un método retorna el mismo objeto (`return this`), se pueden encadenar las llamadas:
+
+```csharp
+class Inventory
+{
+    private List<Product> products = [];
+
+    public Inventory AddProduct(Product product)
+    {
+        products.Add(product);
+        return this;
+    }
+}
+
+inventory
+    .AddProduct(laptop)
+    .AddProduct(mouse);
+```
+
+Es el mismo estilo de los *query builders*, como el de Laravel.
 
 ### Acumulador
 
@@ -929,7 +956,7 @@ public class Product
 }
 ```
 
-La directiva `using` permite usar un tipo de otro namespace sin escribir su nombre completo. En un archivo con *file-scoped namespace* puede colocarse antes o después de la declaración del namespace; conviene seguir un estilo consistente en el proyecto.
+La directiva `using` permite usar un tipo de otro namespace sin escribir su nombre completo. En un archivo con *file-scoped namespace* puede colocarse antes o después de la declaración del namespace, pero la posición importa cuando hay nombres repetidos (ver [Clases en el namespace global](#clases-en-el-namespace-global)).
 
 ```csharp
 using HelloApp.Model;
@@ -947,6 +974,69 @@ class InventoryApp
 ```
 
 La carpeta ayuda a organizar los archivos, pero no declara automáticamente el namespace: se escribe explícitamente en el código.
+
+### Namespace con bloque
+
+Además de la forma *file-scoped* (`namespace Store;`), un namespace se puede declarar con llaves. Solo lo que queda dentro de las llaves pertenece al namespace:
+
+```csharp
+using Store;
+
+partial class Program            // Queda fuera del namespace.
+{
+    static void HomeWorkProductSale()
+    {
+        Inventory inventory = new();
+    }
+}
+
+namespace Store
+{
+    class Inventory { }
+    class Product { }
+}
+```
+
+Esta forma es útil cuando en el mismo archivo hay clases que deben de quedar fuera del namespace, como `partial class Program`. Con `namespace Store;` todo el archivo quedaría dentro de `Store`, incluido `Program`, y ya no se uniría con las demás partes de `Program`.
+
+### Importar con alias
+
+Si se importan dos namespaces que tienen una clase con el mismo nombre, se causa un conflicto y el compilador marca el error CS0104 (*'Product' is an ambiguous reference*). Para resolverlo se puede importar una de las clases con un alias:
+
+```csharp
+using HelloApp.Model;
+using StoreProduct = Store.Product;
+
+Product product = new("Monitor", 10, 3000m);       // HelloApp.Model.Product
+StoreProduct laptop = new("Laptop", 1_200.99m, 5); // Store.Product
+```
+
+El alias solo existe en ese archivo. Otras formas de resolver el conflicto:
+
+- Escribir el nombre completo: `Store.Product`.
+- Crear el alias para todo el proyecto con `global using`.
+
+> Ojo: antes de poner un alias es recomendable revisar si de verdad se necesitan los dos `using`. Si uno sobra, al quitarlo se quita el conflicto.
+
+### Clases en el namespace global
+
+Una clase declarada fuera de cualquier namespace queda en el **namespace global**. Si en el proyecto existe un `Product` global, este gana sobre el `Product` que se importa con `using` al inicio del archivo:
+
+```csharp
+using HelloApp.Model;           // Antes del namespace: gana el Product global.
+
+namespace HelloApp.Inventory.Screen;
+```
+
+En cambio, si el `using` va después del namespace, sí se usa `HelloApp.Model.Product`:
+
+```csharp
+namespace HelloApp.Inventory;
+
+using HelloApp.Model;           // Después del namespace: gana HelloApp.Model.Product.
+```
+
+Así que la posición del `using` no solo es de estilo: cuando hay nombres repetidos, cambia qué clase se usa. Por eso es recomendable declarar las clases dentro de su propio namespace y no dejarlas en el global.
 
 ### `using static`
 

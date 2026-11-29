@@ -44,7 +44,8 @@ partial class Program
         // Normalmente, .NET administra el GC y cuándo ejecutarlo.
         //GC.Collect();
         //GC.WaitForPendingFinalizers();
-        Inheritance();
+        // Inheritance();
+        HomeWorkProductSale();
         #endregion
     }
 }

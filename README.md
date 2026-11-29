@@ -435,6 +435,61 @@ honda.ShowInfo();
 
 El inicializador de objeto de `honda` llama al constructor sin parámetros y después asigna las propiedades indicadas. `ShowInfo()` es un método de instancia: se llama desde un objeto y puede usar sus propiedades. Por convención, las propiedades públicas usan `PascalCase`.
 
+### Herencia
+
+La herencia permite crear una clase a partir de otra. La clase que se hereda se llama **clase base** y las clases que heredan de ella se llaman **clases derivadas**. En C#, se usa `:` para indicar la herencia:
+
+```csharp
+class Character
+{
+    public string? Name { get; set; }
+
+    public void Greet()
+    {
+        Console.WriteLine($"Hola, soy {Name}");
+    }
+}
+
+class HogwartsStudent : Character
+{
+    public string? House { get; set; }
+
+    public void ShowHouse()
+    {
+        Console.WriteLine($"Pertenezco a la casa {House}");
+    }
+}
+
+class HogwartsProfessor : Character
+{
+    public string? Subject { get; set; }
+
+    public void ShowSubject()
+    {
+        Console.WriteLine($"Enseño {Subject}");
+    }
+}
+
+HogwartsStudent student = new()
+{
+    Name = "Harry",
+    House = "Gryffindor"
+};
+
+HogwartsProfessor professor = new()
+{
+    Name = "Severus",
+    Subject = "Pociones"
+};
+
+student.Greet();
+student.ShowHouse();
+professor.Greet();
+professor.ShowSubject();
+```
+
+`HogwartsStudent` y `HogwartsProfessor` heredan de la misma clase base, `Character`. Ambas pueden usar la propiedad `Name` y el método `Greet()`, y cada una agrega sus propias propiedades y métodos. Esto permite compartir datos o comportamientos comunes entre clases relacionadas.
+
 ### Getters y setters en propiedades
 
 `get` y `set` son los accesores de una propiedad. `get` permite leer su valor y `set` permite asignarlo. Si una propiedad solo tiene `get`, se puede leer, pero no asignar desde afuera. Su valor puede inicializarse al declararla o desde el constructor:

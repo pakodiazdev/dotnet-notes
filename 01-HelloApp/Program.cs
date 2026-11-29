@@ -38,13 +38,13 @@ partial class Program
         #region Seccion 04
         // TestingClass();
         // Properties();
-        Methods();
+        //Methods();
         // Al terminar Methods(), sus instancias pueden quedar disponibles para el GC.
         // Forzar una recolección de basura (solo como demostración).
         // Normalmente, .NET administra el GC y cuándo ejecutarlo.
-        GC.Collect();
-        GC.WaitForPendingFinalizers();
-
+        //GC.Collect();
+        //GC.WaitForPendingFinalizers();
+        Inheritance();
         #endregion
     }
 }

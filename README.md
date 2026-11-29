@@ -1,8 +1,85 @@
 # Notas de C#
 
+> **Soy ingeniero de software con más de 20 años de experiencia en PHP y JavaScript, y me estoy poniendo al día con C# y .NET.** Este repo reúne mis notas y los ejercicios de los cursos, libros y laboratorios que estoy utilizando para lograrlo.
+>
+> Comencé a programar en el 2000 con C/C++ y Visual Basic 6, y por curiosidad llegué al desarrollo web: HTML, CSS, JavaScript, Flash/ActionScript y, en 2003, PHP y MySQL. Empecé a trabajar en la industria en 2005 y he evolucionado con ella: del PHP 4 al PHP moderno con Laravel y Symfony, de JS puro y jQuery a Vue y React, y de XAMPP a Docker, siempre buscando código limpio y buenas prácticas.
+>
+> En la universidad formalicé mis fundamentos con Java, y en el posgrado (2012–2014) trabajé con C#. Después de más de una década, retomo C# para actualizarme con el ecosistema .NET actual.
+>
+> Más sobre mí y mi CV en [pakodiaz.dev](https://pakodiaz.dev).
+
+## Índice
+
+- <a id="toc-sintaxis-básica"></a>[Sintaxis básica](#sintaxis-básica)
+- <a id="toc-tipos-de-datos"></a>[Tipos de datos](#tipos-de-datos)
+  - [Números](#números)
+  - [Cadenas de texto](#cadenas-de-texto)
+- <a id="toc-entrada-y-salida-de-consola"></a>[Entrada y salida de consola](#entrada-y-salida-de-consola)
+- <a id="toc-fechas-con-datetime"></a>[Fechas con DateTime](#fechas-con-datetime)
+  - [Convertir texto a `DateTime`](#convertir-texto-a-datetime)
+- <a id="toc-conversiones-de-tipos"></a>[Conversiones de tipos](#conversiones-de-tipos)
+  - [Conversión implícita](#conversión-implícita)
+  - [Cast o conversión explícita](#cast-o-conversión-explícita)
+  - [`Convert`](#convert)
+  - [`int.Parse()` y `int.TryParse()`](#intparse-y-inttryparse)
+- <a id="toc-manejo-de-excepciones"></a>[Manejo de excepciones](#manejo-de-excepciones)
+- <a id="toc-métodos"></a>[Métodos](#métodos)
+  - [Sobrecarga de métodos](#sobrecarga-de-métodos)
+  - [Parámetros opcionales y argumentos con nombre](#parámetros-opcionales-y-argumentos-con-nombre)
+  - [Acumulador](#acumulador)
+- <a id="toc-delegados-funciones-anónimas-y-expresiones-lambda"></a>[Delegados, funciones anónimas y expresiones lambda](#delegados-funciones-anónimas-y-expresiones-lambda)
+- <a id="toc-tuplas"></a>[Tuplas](#tuplas)
+- <a id="toc-clases-propiedades-y-constructores"></a>[Clases, propiedades y constructores](#clases-propiedades-y-constructores)
+  - [Herencia](#herencia)
+  - [Getters y setters en propiedades](#getters-y-setters-en-propiedades)
+  - [Destructores (finalizadores) y recolector de basura](#destructores-finalizadores-y-recolector-de-basura)
+  - [Formas de crear una instancia con `new`](#formas-de-crear-una-instancia-con-new)
+- <a id="toc-clases-structs-y-records"></a>[Clases, structs y records](#clases-structs-y-records)
+  - [Clase (`class`)](#clase-class)
+  - [Estructura (`struct`)](#estructura-struct)
+  - [Record (`record`)](#record-record)
+- <a id="toc-namespaces-y-directivas-using"></a>[Namespaces y directivas `using`](#namespaces-y-directivas-using)
+  - [`using static`](#using-static)
+- <a id="toc-miembros-estáticos-y-de-instancia"></a>[Miembros estáticos y de instancia](#miembros-estáticos-y-de-instancia)
+- <a id="toc-interfaces"></a>[Interfaces](#interfaces)
+- <a id="toc-tipos-de-valor-y-referencia"></a>[Tipos de valor y referencia](#tipos-de-valor-y-referencia)
+- <a id="toc-condicionales-if-else-if-y-else"></a>[Condicionales `if`, `else if` y `else`](#condicionales-if-else-if-y-else)
+  - [Operador condicional o ternario `?:`](#operador-condicional-o-ternario-)
+- <a id="toc-bucles"></a>[Bucles](#bucles)
+  - [Controlar las vueltas de un bucle](#controlar-las-vueltas-de-un-bucle)
+  - [Bucles infinitos](#bucles-infinitos)
+  - [Leer una tecla con `Console.ReadKey`](#leer-una-tecla-con-consolereadkey)
+  - [`return` para salir de un método](#return-para-salir-de-un-método)
+- <a id="toc-operador-de-coalescencia-nula-"></a>[Operador de coalescencia nula ??](#operador-de-coalescencia-nula-)
+- <a id="toc-operadores"></a>[Operadores](#operadores)
+  - [Asignación](#asignación)
+  - [Incremento y decremento](#incremento-y-decremento)
+  - [Relacionales](#relacionales)
+  - [Lógicos](#lógicos)
+- <a id="toc-array"></a>[Array](#array)
+  - [Índices desde el final `^`](#índices-desde-el-final-)
+  - [Rangos `..`](#rangos-)
+  - [Buscar un elemento y obtener su índice](#buscar-un-elemento-y-obtener-su-índice)
+- <a id="toc-listas-listt"></a>[Listas `List<T>`](#listas-listt)
+  - [Filtrar elementos con `Where`](#filtrar-elementos-con-where)
+  - [Unir elementos con `string.Join`](#unir-elementos-con-stringjoin)
+- <a id="toc-diccionarios-dictionarytkey-tvalue"></a>[Diccionarios `Dictionary<TKey, TValue>`](#diccionarios-dictionarytkey-tvalue)
+- <a id="toc-genéricos"></a>[Genéricos](#genéricos)
+  - [Clases genéricas](#clases-genéricas)
+- <a id="toc-constantes"></a>[Constantes](#constantes)
+- <a id="toc-instrucción-switch-y-expresión-switch"></a>[Instrucción `switch` y expresión `switch`](#instrucción-switch-y-expresión-switch)
+  - [Instrucción `switch`](#instrucción-switch)
+  - [Expresión `switch`](#expresión-switch)
+  - [Patrones con comparaciones](#patrones-con-comparaciones)
+- <a id="toc-pruebas-unitarias-con-xunit"></a>[Pruebas unitarias con xUnit](#pruebas-unitarias-con-xunit)
+  - [Crear los proyectos y ligarlos](#crear-los-proyectos-y-ligarlos)
+  - [Escribir una prueba](#escribir-una-prueba)
+  - [Ejecutar las pruebas](#ejecutar-las-pruebas)
+  - [Problema: `dotnet test` se queda colgado en el restore](#problema-dotnet-test-se-queda-colgado-en-el-restore)
+
 ## Sintaxis básica
 
-Una directiva `using` permite usar los tipos de un espacio de nombres sin escribir su nombre completo. Por ejemplo, puedes escribir `System.Console.WriteLine("Hola, mundo");` o usar `using System;` para abreviarlo:
+Una directiva `using` permite usar los tipos de un espacio de nombres sin escribir su nombre completo. Por ejemplo, se puede escribir `System.Console.WriteLine("Hola, mundo");` o usar `using System;` para abreviarlo:
 
 ```csharp
 using System;
@@ -10,7 +87,7 @@ using System;
 Console.WriteLine("Hola, mundo");
 ```
 
-Con `ImplicitUsings` habilitado, el SDK agrega directivas `using` globales según el tipo de proyecto. En un proyecto de consola incluye `System`, así que puedes escribir directamente:
+Con `ImplicitUsings` habilitado, el SDK agrega directivas `using` globales según el tipo de proyecto. En un proyecto de consola incluye `System`, así que se puede escribir directamente:
 
 ```csharp
 Console.WriteLine("Hola, mundo");
@@ -31,9 +108,11 @@ Las directivas `#region` y `#endregion` permiten agrupar y plegar código en el 
 
 ```csharp
 #region Sección de ejemplos
-// Código que puedo plegar o desplegar en VS Code.
+// Código que se puede plegar o desplegar en VS Code.
 #endregion
 ```
+
+[↑ Volver al índice](#toc-sintaxis-básica)
 
 ## Tipos de datos
 
@@ -99,11 +178,15 @@ string concatenatedNumber = "10" + 10;
 Console.WriteLine(concatenatedNumber); // 1010, porque + concatena.
 ```
 
+[↑ Volver al índice](#toc-tipos-de-datos)
+
 ## Entrada y salida de consola
 
 `Console.Write()` escribe en la línea actual. `Console.WriteLine()` agrega un salto de línea al final.
 
-`Console.ReadLine()` devuelve un `string?`. Si presionas Enter sin escribir, devuelve una cadena vacía (`""`). Al llegar al final de la entrada, devuelve `null`.
+`Console.Clear()` limpia la consola. Sirve al inicio de un ejercicio para que la salida no se mezcle con lo que se imprimió antes.
+
+`Console.ReadLine()` devuelve un `string?`. Si se presiona Enter sin escribir nada, devuelve una cadena vacía (`""`). Al llegar al final de la entrada, devuelve `null`.
 
 ```csharp
 Console.Write("Escribe tu nombre: ");
@@ -118,8 +201,9 @@ El operador `!` al final de una expresión, como `Console.ReadLine()!`, es el **
 string input = Console.ReadLine()!;
 ```
 
-Este operador solo afecta al análisis de nulabilidad del compilador: no comprueba ni cambia el valor en tiempo de ejecución. Si `ReadLine()` devuelve `null`, `input` seguirá recibiendo `null`. Úsalo solo cuando tengas certeza de que el valor no será `null`; de lo contrario, maneja el caso con una comprobación o con `??`.
+Este operador solo afecta al análisis de nulabilidad del compilador: no comprueba ni cambia el valor en tiempo de ejecución. Si `ReadLine()` devuelve `null`, `input` seguirá recibiendo `null`. Conviene usarlo solo cuando hay certeza de que el valor no será `null`; de lo contrario, el caso se maneja con una comprobación o con `??`.
 
+[↑ Volver al índice](#toc-entrada-y-salida-de-consola)
 
 ## Fechas con DateTime
 
@@ -133,7 +217,7 @@ DateTime customDate = new DateTime(2025, 3, 2); // 2 de marzo de 2025 a las 00:0
 DayOfWeek weekDay = now.DayOfWeek;              // Día de la semana.
 ```
 
-`ToString(formato)` permite elegir cómo mostrar una fecha. `dd` es el día, `MM` el mes y `yyyy` el año con un mínimo de cuatro dígitos. En `"dd/MM/yyyy"`, el separador depende de la configuración cultural. Para fijar las diagonales, escríbelas entre comillas simples dentro del formato.
+`ToString(formato)` permite elegir cómo mostrar una fecha. `dd` es el día, `MM` el mes y `yyyy` el año con un mínimo de cuatro dígitos. En `"dd/MM/yyyy"`, el separador depende de la configuración cultural. Para fijar las diagonales, se escriben entre comillas simples dentro del formato.
 
 ```csharp
 DateTime day = new DateTime(2026, 8, 10);
@@ -157,9 +241,11 @@ Console.WriteLine($"{birthday:D}");
 
 Al mostrar el valor, la cultura también influye en su representación. `D` es el formato estándar de fecha larga; en una cadena interpolada, `:D` aplica ese formato al valor. `DateTime.Parse()` lanza una excepción si no puede interpretar el texto como una fecha válida para la cultura actual.
 
+[↑ Volver al índice](#toc-fechas-con-datetime)
+
 ## Conversiones de tipos
 
-Una conversión cambia un valor de un tipo a otro. Según el caso, C# puede realizarla automáticamente, o podemos pedirla de forma explícita.
+Una conversión cambia un valor de un tipo a otro. Según el caso, C# puede realizarla automáticamente, o se puede pedir de forma explícita.
 
 ### Conversión implícita
 
@@ -214,9 +300,11 @@ else
 }
 ```
 
-Por ejemplo, `"0"` devuelve `true` y `"tres"` devuelve `false`, aunque en ambos casos `inputInt` queda en `0`. Para saber si la conversión tuvo éxito, revisa el valor booleano que devuelve el método.
+Por ejemplo, `"0"` devuelve `true` y `"tres"` devuelve `false`, aunque en ambos casos `inputInt` queda en `0`. Para saber si la conversión tuvo éxito, hay que revisar el valor booleano que devuelve el método.
 
-`"-2"` también se convierte correctamente. Si la cantidad de un pedido debe ser positiva, comprueba además que `inputInt > 0`.
+`"-2"` también se convierte correctamente. Si la cantidad de un pedido debe ser positiva, también hay que comprobar que `inputInt > 0`.
+
+[↑ Volver al índice](#toc-conversiones-de-tipos)
 
 ## Manejo de excepciones
 
@@ -235,7 +323,9 @@ catch (FormatException)
 }
 ```
 
-Para validar entradas esperadas del usuario, `int.TryParse()` suele ser más directo que usar excepciones: una entrada no numérica es un caso normal que se puede manejar sin lanzar una excepción. Evita capturar `Exception` si solo esperas un error concreto, porque podrías ocultar errores distintos.
+Para validar entradas esperadas del usuario, `int.TryParse()` suele ser más directo que usar excepciones: una entrada no numérica es un caso normal que se puede manejar sin lanzar una excepción. Conviene no capturar `Exception` si solo se espera un error concreto, porque se podrían ocultar errores distintos.
+
+[↑ Volver al índice](#toc-manejo-de-excepciones)
 
 ## Métodos
 
@@ -260,7 +350,7 @@ Separar tareas en métodos, por ejemplo mostrar el inventario y pedir el nombre 
 
 ### Sobrecarga de métodos
 
-Puedo definir varios métodos con el mismo nombre si tienen diferentes listas de parámetros. C# elige cuál ejecutar según la cantidad y los tipos de argumentos:
+Se pueden definir varios métodos con el mismo nombre si tienen diferentes listas de parámetros. C# elige cuál ejecutar según la cantidad y los tipos de argumentos:
 
 ```csharp
 static void ShowMessage()
@@ -281,7 +371,7 @@ Cambiar únicamente el tipo de retorno no crea una sobrecarga; los métodos debe
 
 ### Parámetros opcionales y argumentos con nombre
 
-Un parámetro puede tener un valor por defecto. Si no mando ese argumento al método, se usa ese valor:
+Un parámetro puede tener un valor por defecto. Si no se manda ese argumento al método, se usa ese valor:
 
 ```csharp
 static void PrintMultiplicationTable(int number, int tableLimit = 10)
@@ -293,11 +383,20 @@ PrintMultiplicationTable(5);     // Usa tableLimit = 10.
 PrintMultiplicationTable(5, 20); // Usa tableLimit = 20.
 ```
 
-También puedo mandar argumentos con nombre. Así queda claro qué valor corresponde a cada parámetro, y puedo cambiar el orden:
+También se pueden mandar argumentos con nombre. Así queda claro qué valor corresponde a cada parámetro, y el orden se puede cambiar:
 
 ```csharp
 PrintMultiplicationTable(number: 5, tableLimit: 7);
 PrintMultiplicationTable(tableLimit: 7, number: 5);
+```
+
+Los argumentos con nombre también funcionan en constructores, incluso con `new(...)`:
+
+```csharp
+HogwartsProfessor professor = new(
+    subject: "Pociones",
+    name: "Severus Snape"
+);
 ```
 
 ### Acumulador
@@ -314,6 +413,8 @@ for (int i = 1; i <= number; i++)
 }
 ```
 
+[↑ Volver al índice](#toc-métodos)
+
 ## Delegados, funciones anónimas y expresiones lambda
 
 Un delegado define el tipo de una operación: qué parámetros recibe y qué valor devuelve. Una variable de ese tipo puede guardar una referencia a un método u otra función y luego invocarla.
@@ -329,7 +430,7 @@ Func<int, int> square = delegate (int number)
 Console.WriteLine(square(5)); // 25
 ```
 
-La expresión `delegate (...) { ... }` crea una función anónima: una función sin nombre que puedo asignar al delegado. Una expresión lambda permite escribir una operación similar de forma más concisa:
+La expresión `delegate (...) { ... }` crea una función anónima: una función sin nombre que se puede asignar al delegado. Una expresión lambda permite escribir una operación similar de forma más concisa:
 
 ```csharp
 Func<int, int> lambdaSquare = x => x * x;
@@ -338,16 +439,18 @@ Console.WriteLine(lambdaSquare(10)); // 100
 
 En `x => x * x`, `x` es el parámetro y la expresión a la derecha de `=>` es el resultado. Como hay una sola expresión, no hacen falta llaves ni `return`. En este ejemplo, la lambda expresa la misma operación que la función anónima anterior. En general, las lambdas también pueden capturar variables del contexto, así que no siempre son solo un reemplazo textual.
 
+[↑ Volver al índice](#toc-delegados-funciones-anónimas-y-expresiones-lambda)
+
 ## Tuplas
 
-Una tupla agrupa varios valores en una sola variable, sin tener que crear una clase aparte. Puedo acceder a sus elementos por posición con `Item1`, `Item2`, etc.:
+Una tupla agrupa varios valores en una sola variable, sin tener que crear una clase aparte. Se puede acceder a sus elementos por posición con `Item1`, `Item2`, etc.:
 
 ```csharp
 (int, string) person = (42, "Hola");
 Console.WriteLine($"{person.Item1}, {person.Item2}");
 ```
 
-También puedo ponerle nombre a cada elemento para que quede más claro qué representa:
+También se le puede poner nombre a cada elemento para que quede más claro qué representa:
 
 ```csharp
 (int Number, string Text) person = (42, "Hola");
@@ -368,19 +471,19 @@ var result = Operations(20, 10);
 Console.WriteLine($"Suma: {result.Sum}, Resta: {result.Sub}");
 ```
 
-Puedo separar los elementos de una tupla en variables con una **deconstrucción**:
+Los elementos de una tupla se pueden separar en variables con una **deconstrucción**:
 
 ```csharp
 (int sum, int sub) = Operations(30, 50);
 ```
 
-Si solo necesito algunos elementos, puedo descartar los demás con `_`:
+Si solo se necesitan algunos elementos, los demás se descartan con `_`:
 
 ```csharp
 var (sum, _) = Operations(30, 50);
 ```
 
-También puedo deconstruir sobre variables que ya existen:
+También se puede deconstruir sobre variables que ya existen:
 
 ```csharp
 int sum;
@@ -397,6 +500,8 @@ bool areEqual = first == second; // true
 ```
 
 Conviene usar tuplas para agrupar unos pocos valores relacionados de manera puntual o devolver varios resultados sencillos. Si esos datos representan un concepto importante, tienen comportamiento o se usan en varias partes del programa, una clase o un `record` suele dejar más claro qué significan.
+
+[↑ Volver al índice](#toc-tuplas)
 
 ## Clases, propiedades y constructores
 
@@ -437,58 +542,178 @@ El inicializador de objeto de `honda` llama al constructor sin parámetros y des
 
 ### Herencia
 
-La herencia permite crear una clase a partir de otra. La clase que se hereda se llama **clase base** y las clases que heredan de ella se llaman **clases derivadas**. En C#, se usa `:` para indicar la herencia:
+La herencia permite crear una clase a partir de otra. La clase de la que se hereda es la **clase base** y las que heredan de ella son **clases derivadas**. Para heredar se usa `:` después del nombre de la clase.
+
+En el ejemplo, `HogwartsStudent` y `HogwartsProfessor` heredan de `Character`, así que las dos tienen `Name` y `Greet()` sin tener que volver a escribirlos, y cada una agrega lo suyo (`House` y `ShowHouse()`, `Subject` y `MySubject()`).
+
+```mermaid
+classDiagram
+    class Character {
+        +string Name
+        +Character(string name)
+        +Greet() void
+    }
+    class HogwartsStudent {
+        +string House
+        +HogwartsStudent(string house, string name)
+        +ShowHouse() void
+        +Greet() void
+    }
+    class HogwartsProfessor {
+        +string Subject
+        +HogwartsProfessor(string subject, string name)
+        +MySubject() void
+        +Greet() void
+    }
+
+    Character <|-- HogwartsStudent
+    Character <|-- HogwartsProfessor
+
+    note for Character "Greet() es virtual"
+    note for HogwartsStudent "Greet() es override"
+    note for HogwartsProfessor "Greet() es override"
+```
+
+La flecha con triángulo apunta a la clase base y se lee como "es un": `HogwartsStudent` y `HogwartsProfessor` **son un** `Character`.
+
+#### Constructor primario
+
+Desde C# 12 se pueden poner los parámetros del constructor directamente en la declaración de la clase. A esto se le llama **constructor primario**:
+
+```csharp
+class Character(string name)
+{
+    public string Name { get; set; } = name;
+}
+```
+
+El parámetro `name` se puede usar en todo el cuerpo de la clase, pero **no es una propiedad**: no existe `character.name`. Por eso se asigna a la propiedad `Name`. Esto es diferente a un `record` posicional, donde los parámetros sí se convierten en propiedades públicas.
+
+Es lo mismo que escribir el constructor de la forma tradicional:
 
 ```csharp
 class Character
 {
-    public string? Name { get; set; }
+    public string Name { get; set; }
 
-    public void Greet()
+    public Character(string name)
     {
-        Console.WriteLine($"Hola, soy {Name}");
+        Name = name;
     }
+}
+```
+
+Si el parámetro ya se asignó a una propiedad, dentro de los métodos hay que usar la propiedad (`Name`) y no el parámetro (`name`). Si se usan los dos, el compilador guarda el valor dos veces y marca la advertencia CS9124.
+
+#### Pasarle datos al constructor de la clase base
+
+Si la clase base pide datos en su constructor, la clase derivada tiene que mandárselos. Con constructor primario se hace así:
+
+```csharp
+class HogwartsStudent(string house, string name) : Character(name)
+{
+    public string House { get; set; } = house;
+}
+```
+
+`HogwartsStudent` recibe `house` y `name`; se queda con `house` y le pasa `name` a `Character`. Con constructores tradicionales se usa `base(...)`:
+
+```csharp
+class HogwartsStudent : Character
+{
+    public string House { get; set; }
+
+    public HogwartsStudent(string house, string name) : base(name)
+    {
+        House = house;
+    }
+}
+```
+
+El constructor de la base se ejecuta antes que el cuerpo del constructor de la derivada.
+
+Como `Character` ya no tiene constructor sin parámetros, ya no se puede crear el objeto solo con un inicializador (`new HogwartsStudent { Name = "Harry" }`), porque eso necesita un constructor vacío. Ahora hay que mandar los datos al constructor:
+
+```csharp
+var student = new HogwartsStudent(
+    house: "Gryffindor",
+    name: "Harry Potter"
+);
+```
+
+#### `virtual`, `override` y `base`
+
+Por defecto, una clase derivada no puede cambiar el comportamiento de un método de la base. Para permitirlo, en la base el método se marca con `virtual`, y en la derivada se redefine con `override`:
+
+```csharp
+class Character(string name)
+{
+    public string Name { get; set; } = name;
+
+    public virtual void Greet()
+    {
+        Console.WriteLine($"hola, soy {Name}");
+    }
+}
+
+class HogwartsStudent(string house, string name) : Character(name)
+{
+    public string House { get; set; } = house;
+
+    public override void Greet()
+    {
+        Console.WriteLine($"Hola soy {Name} y soy estudiante");
+    }
+}
+```
+
+Si se intenta hacer `override` de un método que no es `virtual`, el compilador marca error.
+
+Dentro del método redefinido se puede llamar a la versión original con `base.Greet()`. Así se reutiliza el saludo de `Character` y se agrega algo más:
+
+```csharp
+public override void Greet()
+{
+    base.Greet();                              // hola, soy Harry Potter
+    Console.WriteLine("y soy estudiante");
+}
+```
+
+#### Polimorfismo
+
+Lo útil de `override` es que se ejecuta la versión de la clase derivada **aunque la variable sea del tipo base**. Así se pueden tener estudiantes y profesores en una sola lista de `Character` y cada uno saluda a su manera:
+
+```csharp
+List<Character> characters = [student, professor];
+
+foreach (Character character in characters)
+{
+    character.Greet();
+}
+// Hola soy Harry Potter y soy estudiante
+// Hola, soy Severus Snape y soy profesor de Pociones
+```
+
+Esto es **polimorfismo**: se llama al mismo método (`Greet()`) y cada objeto responde según su tipo real.
+
+Ojo: si en la derivada se escribe un método con el mismo nombre pero **sin** `virtual`/`override`, no se redefine, solo se **oculta**. El compilador avisa (CS0108) y la advertencia se quita con `new`, pero el comportamiento cambia: si la variable es del tipo base, se ejecuta el método de la base.
+
+```csharp
+class Character
+{
+    public void Greet() => Console.WriteLine("Saludo de Character");
 }
 
 class HogwartsStudent : Character
 {
-    public string? House { get; set; }
-
-    public void ShowHouse()
-    {
-        Console.WriteLine($"Pertenezco a la casa {House}");
-    }
+    public new void Greet() => Console.WriteLine("Saludo de HogwartsStudent");
 }
 
-class HogwartsProfessor : Character
-{
-    public string? Subject { get; set; }
-
-    public void ShowSubject()
-    {
-        Console.WriteLine($"Enseño {Subject}");
-    }
-}
-
-HogwartsStudent student = new()
-{
-    Name = "Harry",
-    House = "Gryffindor"
-};
-
-HogwartsProfessor professor = new()
-{
-    Name = "Severus",
-    Subject = "Pociones"
-};
-
-student.Greet();
-student.ShowHouse();
-professor.Greet();
-professor.ShowSubject();
+Character character = new HogwartsStudent();
+character.Greet(); // Saludo de Character
 ```
 
-`HogwartsStudent` y `HogwartsProfessor` heredan de la misma clase base, `Character`. Ambas pueden usar la propiedad `Name` y el método `Greet()`, y cada una agrega sus propias propiedades y métodos. Esto permite compartir datos o comportamientos comunes entre clases relacionadas.
+Para que cada clase tenga su propio comportamiento, se usan `virtual` y `override`.
 
 ### Getters y setters en propiedades
 
@@ -504,7 +729,7 @@ public Animal(string habitat)
 }
 ```
 
-También puedo escribir los accesores manualmente para validar el valor antes de guardarlo. En el `set`, `value` representa el nuevo valor que se intenta asignar:
+También se pueden escribir los accesores manualmente para validar el valor antes de guardarlo. En el `set`, `value` representa el nuevo valor que se intenta asignar:
 
 ```csharp
 private int age;
@@ -525,6 +750,50 @@ public int Age
 ```
 
 Así, la propiedad controla su propio valor: cada asignación a `Age` pasa por la validación y no permite una edad negativa. `age` es un campo privado que guarda el valor; `Age` es la propiedad pública que expone el acceso.
+
+#### Propiedades que no aceptan `null`
+
+En el `.csproj` del proyecto está activada la nulabilidad:
+
+```xml
+<Nullable>enable</Nullable>
+```
+
+Con esto, el compilador revisa que una propiedad `string` (sin `?`) siempre tenga un valor. Si se declara y no se inicializa, marca la advertencia CS8618 (*Non-nullable property 'House' must contain a non-null value when exiting constructor*):
+
+```csharp
+class HogwartsStudent
+{
+    public string House { get; set; } // CS8618
+}
+```
+
+Hay tres formas de arreglarlo, según lo que se necesite:
+
+```csharp
+// 1. Darle valor desde el constructor: siempre tiene un valor.
+class HogwartsStudent(string house)
+{
+    public string House { get; set; } = house;
+}
+
+// 2. Permitir null: luego hay que validarla antes de usarla.
+class HogwartsStudent
+{
+    public string? House { get; set; }
+}
+
+// 3. required: obliga a asignarla en el inicializador al crear el objeto.
+class HogwartsStudent
+{
+    public required string House { get; set; }
+}
+
+HogwartsStudent student = new() { House = "Gryffindor" }; // Bien.
+HogwartsStudent other = new();                            // Error: falta House.
+```
+
+Si el dato es obligatorio, prefiero la 1 o la 3 en vez de poner `?` solo para quitar la advertencia.
 
 ### Destructores (finalizadores) y recolector de basura
 
@@ -574,7 +843,7 @@ Product product = new()
 };
 ```
 
-El tipo de destino debe poder deducirse del contexto. Por eso `var product = new("Monitor", 10, 3000m);` no compila: `var` necesita que el tipo se deduzca de la expresión, pero `new(...)` necesita que el contexto le indique el tipo. En ese caso escribe `var product = new Product("Monitor", 10, 3000m);`.
+El tipo de destino debe poder deducirse del contexto. Por eso `var product = new("Monitor", 10, 3000m);` no compila: `var` necesita que el tipo se deduzca de la expresión, pero `new(...)` necesita que el contexto le indique el tipo. En ese caso se escribe `var product = new Product("Monitor", 10, 3000m);`.
 
 Hay otras sintaxis de inicialización que conviene distinguir:
 
@@ -589,6 +858,8 @@ string[] namesShort = ["Ana", "Carlos"];             // Expresión de colección
 ```
 
 `new()` abrevia la creación de un objeto cuando el contexto ya determina el tipo. `[]` es una expresión de colección distinta: expresa los elementos de una colección y no es una abreviatura general de `new`. 
+
+[↑ Volver al índice](#toc-clases-propiedades-y-constructores)
 
 ## Clases, structs y records
 
@@ -642,7 +913,9 @@ Console.WriteLine(phone);
 
 Este `record` posicional declara `Model` y `Year` a partir de sus parámetros. Al imprimirlo, se muestra una representación como `CellPhone { Model = Nokia 225, Year = 2026 }`.
 
-Como guía inicial: usa `class` para objetos con identidad, comportamiento o estado mutable; `struct` para valores pequeños que se copian como un todo; y `record` para datos donde resulta útil comparar por contenido. No elijas una estructura solo porque parezca una clase más ligera: sus reglas de copia son diferentes.
+Como guía inicial: se usa `class` para objetos con identidad, comportamiento o estado mutable; `struct` para valores pequeños que se copian como un todo; y `record` para datos donde resulta útil comparar por contenido. No conviene elegir una estructura solo porque parezca una clase más ligera: sus reglas de copia son diferentes.
+
+[↑ Volver al índice](#toc-clases-structs-y-records)
 
 ## Namespaces y directivas `using`
 
@@ -656,7 +929,7 @@ public class Product
 }
 ```
 
-La directiva `using` permite usar un tipo de otro namespace sin escribir su nombre completo. En un archivo con *file-scoped namespace* puede colocarse antes o después de la declaración del namespace; sigue un estilo consistente en el proyecto.
+La directiva `using` permite usar un tipo de otro namespace sin escribir su nombre completo. En un archivo con *file-scoped namespace* puede colocarse antes o después de la declaración del namespace; conviene seguir un estilo consistente en el proyecto.
 
 ```csharp
 using HelloApp.Model;
@@ -677,7 +950,7 @@ La carpeta ayuda a organizar los archivos, pero no declara automáticamente el n
 
 ### `using static`
 
-La directiva `using static` permite usar los miembros estáticos de un tipo sin escribir el nombre del tipo en cada llamada. Por ejemplo, `Console.WriteLine()` se puede escribir como `WriteLine()` si importas estáticamente `System.Console`:
+La directiva `using static` permite usar los miembros estáticos de un tipo sin escribir el nombre del tipo en cada llamada. Por ejemplo, `Console.WriteLine()` se puede escribir como `WriteLine()` si se importa estáticamente `System.Console`:
 
 ```csharp
 using static System.Console;
@@ -693,7 +966,9 @@ También se puede configurar en el archivo `.csproj` para que aplique a todos lo
 </ItemGroup>
 ```
 
-Con esta configuración puedes llamar `WriteLine()` directamente en los archivos C# del proyecto, sin agregar `using static` en cada uno. Esto no es lo mismo que `using System;`: esa directiva permite usar tipos como `Console` sin escribir `System.Console`, mientras que `using static System.Console` permite usar directamente miembros estáticos como `WriteLine`. Si un nombre de miembro se vuelve ambiguo, escribe el nombre completo del tipo, por ejemplo `Console.WriteLine()`.
+Con esta configuración se puede llamar a `WriteLine()` directamente en los archivos C# del proyecto, sin agregar `using static` en cada uno. Esto no es lo mismo que `using System;`: esa directiva permite usar tipos como `Console` sin escribir `System.Console`, mientras que `using static System.Console` permite usar directamente miembros estáticos como `WriteLine`. Si un nombre de miembro se vuelve ambiguo, se escribe el nombre completo del tipo, por ejemplo `Console.WriteLine()`.
+
+[↑ Volver al índice](#toc-namespaces-y-directivas-using)
 
 ## Miembros estáticos y de instancia
 
@@ -705,6 +980,8 @@ Console.WriteLine(product.Name);   // Propiedad de una instancia.
 ```
 
 Una clase `static` no se instancia y solo puede contener miembros estáticos. El estado estático se comparte entre todas las llamadas; si un método ya recibe un objeto como parámetro, normalmente es preferible pasarlo a los métodos que lo necesitan en vez de guardarlo en una propiedad estática.
+
+[↑ Volver al índice](#toc-miembros-estáticos-y-de-instancia)
 
 ## Interfaces
 
@@ -727,6 +1004,8 @@ public class ProductRepository : IProductRepository
 ```
 
 Los miembros declarados por la interfaz deben coincidir con las implementaciones de la clase. Una interfaz vacía no exige ninguna operación.
+
+[↑ Volver al índice](#toc-interfaces)
 
 ## Tipos de valor y referencia
 
@@ -774,10 +1053,12 @@ class Person
 }
 ```
 
+[↑ Volver al índice](#toc-tipos-de-valor-y-referencia)
+
 ## Condicionales `if`, `else if` y `else`
 
 - `if` ejecuta un bloque si su condición es `true`.
-- `else if` evalúa otra condición si las anteriores fueron `false`. Puedes agregar varios.
+- `else if` evalúa otra condición si las anteriores fueron `false`. Se pueden agregar varios.
 - `else` es opcional y se ejecuta si todas las condiciones anteriores fueron `false`.
 
 Las condiciones se evalúan de arriba hacia abajo. Cuando una se cumple, se ejecuta su bloque y se omiten los demás.
@@ -799,7 +1080,7 @@ else
 }
 ```
 
-Prueba con `5`, `-5` y `0` para recorrer las tres ramas.
+Con `5`, `-5` y `0` se recorren las tres ramas.
 
 ### Operador condicional o ternario `?:`
 
@@ -815,9 +1096,11 @@ string message = age >= 18
 Console.WriteLine(message);
 ```
 
-La condición va antes de `?`; el valor después de `?` se usa si es verdadera, y el valor después de `:` si es falsa. Es equivalente a asignar el resultado con `if` y `else`. Úsalo para decisiones cortas entre dos valores; si cada caso necesita varias instrucciones o la condición se complica, `if` y `else` suele leerse mejor.
+La condición va antes de `?`; el valor después de `?` se usa si es verdadera, y el valor después de `:` si es falsa. Es equivalente a asignar el resultado con `if` y `else`. Conviene usarlo para decisiones cortas entre dos valores; si cada caso necesita varias instrucciones o la condición se complica, `if` y `else` suele leerse mejor.
 
 [Condicionales en C# · Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/csharp/language-reference/statements/selection-statements)
+
+[↑ Volver al índice](#toc-condicionales-if-else-if-y-else)
 
 ## Bucles
 
@@ -854,7 +1137,7 @@ for (int i = 0; i < 5; i++)
 
 En este ejemplo, `i` empieza en `0`, el bucle continúa mientras `i < 5` y `i++` aumenta el índice al terminar cada vuelta.
 
-Para recorrer un arreglo por índice, usa `for`. Así puedes consultar una posición concreta o arreglos relacionados que comparten los mismos índices:
+Para recorrer un arreglo por índice, se usa `for`. Así se puede consultar una posición concreta o arreglos relacionados que comparten los mismos índices:
 
 ```csharp
 string[] fruits = ["Manzana", "Pera", "Piña"];
@@ -865,7 +1148,7 @@ for (int i = 0; i < fruits.Length; i++)
 }
 ```
 
-Si solo necesitas leer cada elemento, `foreach` evita manejar el índice manualmente. Sirve tanto para arreglos como para listas:
+Si solo se necesita leer cada elemento, `foreach` evita manejar el índice manualmente. Sirve tanto para arreglos como para listas:
 
 ```csharp
 foreach (string fruit in fruits)
@@ -926,7 +1209,7 @@ while (true)
 }
 ```
 
-Úsalo solo cuando haya una salida clara, por ejemplo una tecla para terminar. Si no hay salida, el programa seguirá ejecutando el bucle.
+Conviene usarlo solo cuando hay una salida clara, por ejemplo una tecla para terminar. Si no hay salida, el programa seguirá ejecutando el bucle.
 
 ### Leer una tecla con `Console.ReadKey`
 
@@ -960,11 +1243,13 @@ static void WaitForEscape()
 }
 ```
 
-Usa `break` si quieres salir del bucle y continuar con el código que está después. Usa `return` si quieres terminar el método completo.
+`break` sirve para salir del bucle y continuar con el código que está después; `return`, para terminar el método completo.
 
-## Operador de coalecencia nulla ??
+[↑ Volver al índice](#toc-bucles)
 
-Podemos permitir que propiedades de una clase contenga un valor nullo o del tipo especifico sufijando su tipo mediante el operador "?"
+## Operador de coalescencia nula ??
+
+Se puede permitir que una variable o propiedad contenga `null` además de un valor de su tipo, agregando `?` al final del tipo:
 
 ```csharp
 // No nulificable, no pueden contener un null
@@ -975,7 +1260,7 @@ string? lastName = null;
 
 ```
 
-Al momento de utilizar un valor nulifiable se debe de validar su información para evitar una excepcion y que se rompa el program
+Al usar un valor nullable se debe validar antes, para evitar una excepción que rompa el programa:
 
 
 ```csharp
@@ -989,19 +1274,20 @@ else
 }
 ```
 
-Para simplificar esta validación podemos hacer uso del operador de coalencia nulla `??`
+Para simplificar esta validación se puede usar el operador de coalescencia nula `??`:
 
 
 
 ```csharp
 Console.WriteLine($"Apellido: {lastName ?? "(no especificado)"}");
 ```
-si lastName es null se retorna el valor de la derecha de lo contrario el valor que contenga la variable
+Si lastName es null, se retorna el valor de la derecha; de lo contrario, el valor que contenga la variable.
 
+[↑ Volver al índice](#toc-operador-de-coalescencia-nula-)
 
 ## Operadores
 
-Un operador es un caracter o conjuto que indica al sistema hacer una operación dado (retornar) un restulado
+Un operador es un carácter o conjunto que indica al sistema hacer una operación dando (retornando) un resultado.
 ### Aritméticos
   - Suma: +
   - Resta: -
@@ -1037,15 +1323,16 @@ Un operador es un caracter o conjuto que indica al sistema hacer una operación 
 
   - Y lógico: &&
   - O lógico: ||
-  - Negacion !
+  - Negación: !
 
+[↑ Volver al índice](#toc-operadores)
 
 ## Array
 
-Son colecciones de elementos del mismo tipo de datos, estos tienen multiples "casillas" enumeradas mediante un indice a partir de 0 a n-1 de elementos que conformen la coleccion
+Son colecciones de elementos del mismo tipo de datos, estos tienen múltiples "casillas" enumeradas mediante un índice a partir de 0 a n-1 de elementos que conformen la colección.
 
-Inicialiaziación (creacion) de array
-`tipo[] indetificador = new tipo[numeroElementos];`
+Inicialización (creación) de array
+`tipo[] identificador = new tipo[numeroElementos];`
 `tipo[] identificador = {elemento1, elemento2.., elementoN};`
 Forma simplificada
 `tipo[] identificador = [elemento1, elemento2.., elementoN]`
@@ -1053,18 +1340,18 @@ Forma simplificada
 ```csharp
 // Crea un array de 5 elementos, pero no inicializa los elementos
 int [] numbers = new int[5];
-// para ello tenemos que asignar sus valores mediante sus indices
-numbers[0] = 10; //el 0 es el indice
+// para ello hay que asignar sus valores mediante sus índices
+numbers[0] = 10; //el 0 es el índice
 numbers[1] = 11;
 
-// Asignacion directa
+// Asignación directa
 int [] numbersArrayDirecta = new int[] {1,10, 15, 17, 20, 25, 30};
-// ó forma simplificada
+// o forma simplificada
 int [] numbersArray = [1,10, 15, 17, 20, 25, 30];
-//el primer elmento tiene el indice 0
+//el primer elemento tiene el índice 0
 Console.WriteLine($"Primer elemento {numbersArray[0]}");
-Console.WriteLine($"Tercer elmento {numbersArray[2]}");
-Console.WriteLine($"El número de elmentos es: {numbersArray.Length}");
+Console.WriteLine($"Tercer elemento {numbersArray[2]}");
+Console.WriteLine($"El número de elementos es: {numbersArray.Length}");
 ```
 
 ### Índices desde el final `^`
@@ -1097,7 +1384,7 @@ En estos ejemplos, cada rango crea un nuevo arreglo con los elementos selecciona
 
 ### Buscar un elemento y obtener su índice
 
-`System.Array.IndexOf(arreglo, valor)` devuelve el índice de la primera coincidencia. Si no encuentra el valor, devuelve `-1`; valida ese resultado antes de usarlo para acceder al arreglo. La búsqueda de cadenas distingue entre mayúsculas y minúsculas.
+`System.Array.IndexOf(arreglo, valor)` devuelve el índice de la primera coincidencia. Si no encuentra el valor, devuelve `-1`; hay que validar ese resultado antes de usarlo para acceder al arreglo. La búsqueda de cadenas distingue entre mayúsculas y minúsculas.
 
 ```csharp
 string[] products = ["Monitor", "Mouse", "Keyboard"];
@@ -1137,6 +1424,8 @@ if (product is not null)
 ```
 
 `StringComparison.OrdinalIgnoreCase` compara nombres sin distinguir mayúsculas y minúsculas. Una búsqueda que devuelve el objeto es distinta de `Array.FindIndex`, que devuelve su posición o `-1`.
+
+[↑ Volver al índice](#toc-array)
 
 ## Listas `List<T>`
 
@@ -1186,6 +1475,8 @@ Console.WriteLine(string.Join(", ", numbers));     // 1, 2, 3, 4, 5
 Console.WriteLine(string.Join(", ", evenNumbers)); // 2, 4
 ```
 
+[↑ Volver al índice](#toc-listas-listt)
+
 ## Diccionarios `Dictionary<TKey, TValue>`
 
 `Dictionary<TKey, TValue>` guarda pares de clave y valor. Cada clave debe ser única; se usa la clave para encontrar el valor asociado, en vez de buscarlo por posición.
@@ -1219,7 +1510,9 @@ else
 }
 ```
 
-Usa una lista cuando importe mantener elementos en orden y acceder a ellos por posición; usa un diccionario cuando necesites localizar valores mediante una clave única.
+Una lista conviene cuando importa mantener elementos en orden y acceder a ellos por posición; un diccionario, cuando se necesita localizar valores mediante una clave única.
+
+[↑ Volver al índice](#toc-diccionarios-dictionarytkey-tvalue)
 
 ## Genéricos
 
@@ -1277,9 +1570,11 @@ stringBox.Show();  // Contenido: Hola, mundo
 
 En cada objeto, `T` queda reemplazado por el tipo indicado entre `< >`. `T?` permite que `Content` también tenga el valor `null` cuando el tipo lo admite; con tipos de valor como `int`, para permitir null se usa `int?`.
 
+[↑ Volver al índice](#toc-genéricos)
+
 ## Constantes
 
-Una costante es un dato que su valor no se puede cambiar una vez inicializado se usa la palabra `const` seguido de una tipica declaracion ` tipo identificador = valor `, la nomeclatura sigue la nomeclatura de nombramiento de propiedades o variables local segun la ubicacion de su declaración.
+Una constante es un dato que su valor no se puede cambiar una vez inicializado. Se usa la palabra `const` seguido de una típica declaración `tipo identificador = valor`; la nomenclatura sigue la nomenclatura de nombramiento de propiedades o variables locales según la ubicación de su declaración.
 
 ```csharp
 partial class Program
@@ -1293,13 +1588,15 @@ partial class Program
 }
 ```
 
-Si se intenta modificar un valor de una constante se provocara un error en la compilación.
+Si se intenta modificar un valor de una constante se provocará un error en la compilación.
 
-> En algunos código se podran ver cosntantes en UPERA_CASE en alguans ocaciones o codigo viejo pero esta nomeclatura viene de otros lenguajes, en C# la convencion es PascalCase.
+> En algunos códigos se podrán ver constantes en UPPER_CASE en algunas ocasiones o código viejo, pero esta nomenclatura viene de otros lenguajes; en C# la convención es PascalCase.
+
+[↑ Volver al índice](#toc-constantes)
 
 ## Instrucción `switch` y expresión `switch`
 
-La **instrucción `switch`** ejecuta un bloque de código según el caso que coincida. La **expresión `switch`** produce un valor que puedes asignar a una variable o devolver desde un método.
+La **instrucción `switch`** ejecuta un bloque de código según el caso que coincida. La **expresión `switch`** produce un valor que se puede asignar a una variable o devolver desde un método.
 
 ### Instrucción `switch`
 
@@ -1328,7 +1625,7 @@ switch (option)
 }
 ```
 
-Puedes agrupar varios `case` para que compartan el mismo bloque.
+Se pueden agrupar varios `case` para que compartan el mismo bloque.
 
 ```csharp
 int option = 2;
@@ -1350,7 +1647,7 @@ switch (option)
 }
 ```
 
-siempre debe de existir un break para cada case de lo contrario el compilador fallará (incluso para el default), si requieres duplicar funcionalidad en diferentes casos es recomentable mover el codigo  a otro método o funcion 
+Siempre debe de existir un break para cada case; de lo contrario, el compilador fallará (incluso para el default), si se requiere duplicar funcionalidad en diferentes casos, es recomendable mover el código a otro método o función.
 
 ### Expresión `switch`
 
@@ -1372,7 +1669,7 @@ Console.WriteLine(action); // Abrir archivo
 
 ### Patrones con comparaciones
 
-Puedes usar patrones como `< 0` o `>= 10` y combinar condiciones con `and`, como en `>= 5 and <= 9`. Si dos patrones pueden coincidir con el mismo valor, coloca primero el más específico.
+Se pueden usar patrones como `< 0` o `>= 10` y combinar condiciones con `and`, como en `>= 5 and <= 9`. Si dos patrones pueden coincidir con el mismo valor, se coloca primero el más específico.
 
 ```csharp
 int number = -5;
@@ -1388,6 +1685,8 @@ Console.WriteLine(description); // Negativo
 ```
 
 [Instrucción `switch` · Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/csharp/language-reference/statements/selection-statements) · [Expresión `switch` · Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/csharp/language-reference/operators/switch-expression)
+
+[↑ Volver al índice](#toc-instrucción-switch-y-expresión-switch)
 
 ## Pruebas unitarias con xUnit
 
@@ -1414,7 +1713,7 @@ dotnet add HolaMundo.Tests/HolaMundo.Tests.csproj reference HolaMundo/HolaMundo.
 </ItemGroup>
 ```
 
-Opcionalmente, crea una solución para agrupar los dos proyectos. Así puedes compilarlos y probarlos juntos desde la carpeta raíz, y la extensión C# Dev Kit de VS Code los muestra en el explorador de pruebas.
+Opcionalmente, se puede crear una solución para agrupar los dos proyectos. Así se pueden compilar y probar juntos desde la carpeta raíz, y la extensión C# Dev Kit de VS Code los muestra en el explorador de pruebas.
 
 ```bash
 dotnet new sln -n HolaMundo
@@ -1423,7 +1722,7 @@ dotnet sln add HolaMundo/HolaMundo.csproj HolaMundo.Tests/HolaMundo.Tests.csproj
 
 ### Escribir una prueba
 
-Para usar una clase desde el proyecto de pruebas, declárala `public`.
+Para usar una clase desde el proyecto de pruebas, hay que declararla `public`.
 
 ```csharp
 // HolaMundo/Greeter.cs
@@ -1479,23 +1778,25 @@ dotnet test --logger "console;verbosity=detailed"  # Detalle de cada prueba.
 
 **Síntoma:** `dotnet test` o `dotnet restore` se quedan detenidos en `Determining projects to restore...` y no muestran ningún error. Con `-v detailed` se ve que el último paso es `Restoring packages for ...HolaMundo.Tests.csproj...`.
 
-**Causa:** NuGet necesita descargar los paquetes de xUnit desde `api.nuget.org`. Si la red anuncia IPv6 pero no lo enruta, el cliente HTTP de .NET espera la conexión IPv6 indefinidamente. Puedes confirmarlo con `curl`:
+**Causa:** NuGet necesita descargar los paquetes de xUnit desde `api.nuget.org`. Si la red anuncia IPv6 pero no lo enruta, el cliente HTTP de .NET espera la conexión IPv6 indefinidamente. Se puede confirmar con `curl`:
 
 ```bash
 curl -4 -I https://api.nuget.org/v3/index.json   # IPv4: responde.
 curl -6 -I https://api.nuget.org/v3/index.json   # IPv6: timeout.
 ```
 
-**Solución:** desactiva IPv6 para .NET con la variable de entorno `DOTNET_SYSTEM_NET_DISABLEIPV6`.
+**Solución:** desactivar IPv6 para .NET con la variable de entorno `DOTNET_SYSTEM_NET_DISABLEIPV6`.
 
 ```bash
 DOTNET_SYSTEM_NET_DISABLEIPV6=1 dotnet restore
 ```
 
-Cuando los paquetes ya están en la caché (`~/.nuget/packages`), `dotnet test` funciona sin la variable. Para que el problema no vuelva a aparecer al instalar paquetes nuevos, agrega la variable a `~/.zshrc`:
+Cuando los paquetes ya están en la caché (`~/.nuget/packages`), `dotnet test` funciona sin la variable. Para que el problema no vuelva a aparecer al instalar paquetes nuevos, se agrega la variable a `~/.zshrc`:
 
 ```bash
 export DOTNET_SYSTEM_NET_DISABLEIPV6=1
 ```
 
-También puedes corregirlo en la red. En macOS, abre Ajustes del Sistema → Red → tu conexión → Detalles → TCP/IP y cambia "Configurar IPv6" a "Solo enlace local".
+También se puede corregir en la red. En macOS: Ajustes del Sistema → Red → la conexión → Detalles → TCP/IP, y cambiar "Configurar IPv6" a "Solo enlace local".
+
+[↑ Volver al índice](#toc-pruebas-unitarias-con-xunit)

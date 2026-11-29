@@ -2,17 +2,16 @@ partial class Program
 {
     static void Inheritance()
     {
-        var student = new HogartsStudent()
-        {
-            Name = "Harry Pooter",
-            House = "Gryffindor"
-        };
+        Console.Clear();
+        var student = new HogwartsStudent(
+            house: "Gryffindor",
+            name: "Harry Potter"
+        );
 
-        HowartsProfesor professor = new()
-        {
-            Name="Severu Snape",
-            Subject="Porciones"
-        };
+        HogwartsProfessor professor = new(
+            subject: "Pociones",
+            name: "Severus Snape"
+        );
 
         student.Greet(); 
         student.ShowHouse();
@@ -22,32 +21,49 @@ partial class Program
     }
 }
 
-class Character
+// Clase base: contiene lo que comparten estudiantes y profesores.
+// El constructor primario recibe el nombre y lo usa para inicializar Name.
+class Character(string name)
 {
-    public string? Name { get; set; }
+    public string Name { get; set; } = name;
 
-    public void Greet()
+    // virtual permite que las clases derivadas personalicen este método.
+    public virtual void Greet()
     {
         WriteLine($"hola, soy {Name}");
     }
 }
 
-
-class HogartsStudent: Character
+// HogwartsStudent hereda Name y Greet de Character y agrega sus propios datos y métodos.
+// Character(name) pasa el nombre al constructor de la clase base.
+class HogwartsStudent(string house, string name) : Character(name)
 {
-    public string House { get; set; }
+    public string House { get; set; } = house;
     public void ShowHouse ()
     {
-        WriteLine($"Pertenesco a la casa {House} en Howgarts");
+        WriteLine($"Pertenezco a la casa {House} en Hogwarts");
+    }
+
+    public override void Greet()
+    {
+        // base.Greet(); // Descomentar para ejecutar también el saludo de Character.
+        WriteLine($"Hola soy {Name} y soy estudiante");
     }
 }
 
-class HowartsProfesor: Character
+// HogwartsProfessor también hereda de Character, pero redefine Greet con su propio comportamiento.
+class HogwartsProfessor(string subject, string name) : Character(name)
 {
-    public string Subject { get; set; }
+    public string Subject { get; set; } = subject;
 
     public void MySubject()
     {
-        WriteLine($"Enseño {Subject} en Hogarts");
+        WriteLine($"Enseño {Subject} en Hogwarts");
+    }
+
+    public override void Greet()
+    {
+        // base.Greet(); // Descomentar para ejecutar también el saludo de Character.
+        WriteLine($"Hola, soy {Name} y soy profesor de {Subject}");
     }
 }

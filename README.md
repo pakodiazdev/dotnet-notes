@@ -258,6 +258,27 @@ int index = FindProductIndex(["Monitor", "Mouse"], "Mouse"); // 1
 
 Separar tareas en métodos, por ejemplo mostrar el inventario y pedir el nombre del producto, ayuda a reutilizar el código y evita que una llamada muestre preguntas que no corresponden a esa operación.
 
+### Sobrecarga de métodos
+
+Puedo definir varios métodos con el mismo nombre si tienen diferentes listas de parámetros. C# elige cuál ejecutar según la cantidad y los tipos de argumentos:
+
+```csharp
+static void ShowMessage()
+{
+    Console.WriteLine("Este es un automóvil.");
+}
+
+static void ShowMessage(string message)
+{
+    Console.WriteLine(message);
+}
+
+ShowMessage();       // Llama al método sin parámetros.
+ShowMessage("Hola"); // Llama al método que recibe un string.
+```
+
+Cambiar únicamente el tipo de retorno no crea una sobrecarga; los métodos deben diferenciarse por sus parámetros.
+
 ### Parámetros opcionales y argumentos con nombre
 
 Un parámetro puede tener un valor por defecto. Si no mando ese argumento al método, se usa ese valor:
@@ -449,6 +470,29 @@ public int Age
 ```
 
 Así, la propiedad controla su propio valor: cada asignación a `Age` pasa por la validación y no permite una edad negativa. `age` es un campo privado que guarda el valor; `Age` es la propiedad pública que expone el acceso.
+
+### Destructores (finalizadores) y recolector de basura
+
+En C#, la sintaxis `~NombreDeLaClase()` declara un **destructor**, también llamado finalizador. Aunque se llama destructor, no se ejecuta de forma determinista al salir del alcance del objeto: el recolector de basura puede ejecutarlo cuando el objeto ya no tiene referencias accesibles, pero no se sabe exactamente cuándo. No se llama directamente ni se ejecuta simplemente porque termine el método donde se creó el objeto.
+
+```csharp
+class Car
+{
+    ~Car()
+    {
+        Console.WriteLine("Se ejecutó el finalizador.");
+    }
+}
+```
+
+`GC.Collect()` solicita una recolección de basura; `GC.WaitForPendingFinalizers()` espera a que terminen los finalizadores que ya están pendientes. Juntos pueden servir para observar el comportamiento en un ejemplo:
+
+```csharp
+GC.Collect();
+GC.WaitForPendingFinalizers();
+```
+
+Normalmente no se fuerza la recolección: .NET administra cuándo ejecutar el GC. Tampoco conviene usar un destructor para imprimir mensajes o liberar recursos administrados. Para liberar recursos de forma controlada, se implementa `IDisposable` y se usa `using`; los destructores se reservan para casos especiales de recursos no administrados, y muchas veces se puede usar `SafeHandle` en su lugar.
 
 ### Formas de crear una instancia con `new`
 

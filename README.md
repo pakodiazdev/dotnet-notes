@@ -14,6 +14,7 @@
 - <a id="toc-tipos-de-datos"></a>[Tipos de datos](#tipos-de-datos)
   - [Números](#números)
   - [Cadenas de texto](#cadenas-de-texto)
+  - [Formato de números](#formato-de-números)
 - <a id="toc-entrada-y-salida-de-consola"></a>[Entrada y salida de consola](#entrada-y-salida-de-consola)
 - <a id="toc-fechas-con-datetime"></a>[Fechas con DateTime](#fechas-con-datetime)
   - [Convertir texto a `DateTime`](#convertir-texto-a-datetime)
@@ -130,7 +131,7 @@ long longNumber = 333_222_100L;    // Entero de 64 bits.
 decimal monetaryNumber = 99.99m;   // Adecuado para importes monetarios.
 ```
 
-Los sufijos `d`, `f`, `L` y `m` indican el tipo del literal. El guion bajo `_` agrupa dígitos para facilitar la lectura. `decimal` puede representar exactamente valores como `0.1m`.
+Los sufijos `d`, `f`, `L` y `m` indican el tipo del literal. El guion bajo `_` agrupa dígitos para facilitar la lectura. El compilador ignora el `_`, así que se puede poner en cualquier lugar entre dígitos y no valida que agrupe de tres en tres: `5_0000` es `50000`, no `5000`. `decimal` puede representar exactamente valores como `0.1m`.
 
 `int.MaxValue`, `double.MaxValue`, `float.MaxValue`, `long.MaxValue` y `decimal.MaxValue` contienen el valor máximo finito de cada tipo.
 
@@ -181,6 +182,25 @@ Console.WriteLine(number);     // 13
 string concatenatedNumber = "10" + 10;
 Console.WriteLine(concatenatedNumber); // 1010, porque + concatena.
 ```
+
+### Formato de números
+
+En una cadena interpolada, después de `:` se indica el formato del número. La letra es el tipo de formato y el número que le sigue es la cantidad de decimales.
+
+```csharp
+double price = 30_000;
+
+WriteLine($"{price:C}");   // $30,000.00  Moneda.
+WriteLine($"{price:N2}");  // 30,000.00   Separador de miles y 2 decimales.
+WriteLine($"{price:F2}");  // 30000.00    2 decimales fijos, sin separador de miles.
+WriteLine($"{price:N0}");  // 30,000      Sin decimales.
+```
+
+`ToString()` acepta el mismo formato: `price.ToString("C")`.
+
+Igual que con las fechas, el resultado depende de la cultura actual: el símbolo de moneda y los separadores de miles y decimales cambian. Los ejemplos corresponden a `es-MX`.
+
+> Ojo: para importes de dinero conviene `decimal` en lugar de `double`.
 
 [↑ Volver al índice](#toc-tipos-de-datos)
 
